@@ -140,8 +140,6 @@ export function itemDetails(item, { showWord = true } = {}) {
  *   speak:     text to speak after grading, or a function (g) → text, or one that plays it
  */
 function typedCard(ctx, { body, answers, homophones = false, afterHtml = () => '', speak, autoplayText, handlers = {} }) {
-  let attempt = 1;
-  let firstTry = null; // what was typed before a "nearly: try again"
   render({
     title: ctx.title, back: ctx.back,
     body: `${ctx.head}
@@ -165,17 +163,9 @@ function typedCard(ctx, { body, answers, homophones = false, afterHtml = () => '
   function check() {
     if (input.disabled) return;
     if (!input.value.trim()) { input.focus(); return; }
-    const g = grade(input.value, answers, { homophones, attempt });
+    const g = grade(input.value, answers, { homophones });
     const fb = $('#feedback');
     fb.hidden = false;
-    if (g.retry) {
-      attempt = 2;
-      firstTry = input.value;
-      fb.innerHTML = `<p class="verdict warn">${MESSAGES.typo}</p>`;
-      input.focus();
-      input.select();
-      return;
-    }
     detach();
     input.blur();
     hideAccentBar();
@@ -198,7 +188,7 @@ function typedCard(ctx, { body, answers, homophones = false, afterHtml = () => '
     onAction({
       ...handlers,
       say: sayEl,
-      finish: guard((b) => ctx.done(Number(b.dataset.rating), answerLog(input.value, g.result, firstTry))),
+      finish: guard((b) => ctx.done(Number(b.dataset.rating), answerLog(input.value, g.result))),
     });
   }
 
@@ -303,7 +293,7 @@ function vdict(ctx) {
 // ---- Vocabulary: sentence dictation (hear a sentence, type all of it) -------
 
 const WORD_NOTE = {
-  accents: 'accents', homophone: 'same sound, other spelling', typo: 'typo',
+  accents: 'accents', homophone: 'same sound, other spelling',
 };
 
 function sentenceFeedback(g) {
@@ -320,7 +310,7 @@ function sentenceFeedback(g) {
       : `<li>Word break: <span class="pl" lang="pl">${esc(b.typed)}</span> is one word, <strong class="pl" lang="pl">${esc(b.expected)}</strong>.</li>`)),
     ...(g.words.some((w) => w.status === 'missing') ? ['<li>Underlined words were missing.</li>'] : []),
     ...(g.extras.length ? [`<li>Not in the sentence: <span class="pl" lang="pl">${esc(g.extras.join(', '))}</span></li>`] : []),
-    ...(g.slips ? ['<li>Lightly marked words were nearly right (accents or a typo).</li>'] : []),
+    ...(g.slips ? ['<li>Lightly marked words were nearly right (accents, or the same sound spelt differently).</li>'] : []),
   ];
   return { words, notes: notes.length ? `<ul class="small sentence-notes">${notes.join('')}</ul>` : '' };
 }
@@ -485,10 +475,10 @@ function vsay(ctx) {
   const { item } = ctx;
   const ex = resolveExample(item.examples?.[0], genders());
   if (!ex) return rec(ctx);
-  const toPartner = item.examples[0].v && (item.examples[0].speaker ?? 'learner') === 'learner';
   sayCard(ctx, {
     en: ex.en, pl: ex.pl, gender: speakerGender(item.examples[0]),
-    hint: `Uses <span class="pl" lang="pl">${esc(item.pl)}</span>${toPartner ? ' · said to your partner' : ''}`,
+    // No "uses …" hint (it gives the answer away); just say when it's formal.
+    hint: registerPill(item),
     details: `<details class="more"><summary>About ${esc(item.pl)}</summary>${itemDetails(item)}</details>`,
   });
 }

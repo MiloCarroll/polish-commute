@@ -48,16 +48,17 @@ test('same-sounding spelling → homophone, Hard (dictation only)', () => {
   assert.equal(grade('rzaba', ['żaba']).result, 'wrong');
 });
 
-test('one typo on a long word → retry; then correct → Hard', () => {
-  const first = grade('szfa', ['szafa']);
-  assert.equal(first.result, 'typo');
-  assert.equal(first.retry, true);
-  const second = grade('szafa', ['szafa'], { attempt: 2 });
-  assert.equal(second.result, 'correct');
-  assert.equal(second.rating, Rating.Hard);
-  const again = grade('szfa', ['szafa'], { attempt: 2 });
-  assert.equal(again.result, 'wrong');
-  assert.equal(again.rating, Rating.Again);
+test('one letter off is wrong (no second try): "I was right" covers real typos', () => {
+  const g = grade('szfa', ['szafa']);
+  assert.equal(g.result, 'wrong');
+  assert.equal(g.rating, Rating.Again);
+  assert.equal('retry' in g, false);
+});
+
+test('punctuation never counts in a typed answer', () => {
+  assert.equal(grade('przepraszam nie rozumiem', ['przepraszam, nie rozumiem']).result, 'correct');
+  assert.equal(grade('Przepraszam, nie rozumiem.', ['przepraszam, nie rozumiem']).result, 'correct');
+  assert.equal(grade('jak się masz', ['jak się masz?']).result, 'correct');
 });
 
 test('no typo allowance on short words', () => {
@@ -81,8 +82,8 @@ test('sentence dictation: word by word, punctuation and capitals ignored', () =>
   assert.equal(gradeSentence('nie wiem gdzie jest dworzec', S).result, 'correct');
   assert.equal(gradeSentence('nie wiem gdzie jest dworzec', S).rating, Rating.Good);
   const slip = gradeSentence('nie wiem gdzie jest dwozec', S);
-  assert.equal(slip.result, 'nearly');
-  assert.equal(slip.rating, Rating.Hard);
+  assert.equal(slip.result, 'oneoff', 'one letter off is a mistake, not a slip');
+  assert.equal(slip.words[4].status, 'typo');
   assert.equal(gradeSentence('Ide do sklepu.', 'Idę do sklepu.').result, 'nearly');
 });
 

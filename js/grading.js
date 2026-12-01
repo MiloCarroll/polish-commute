@@ -4,23 +4,26 @@
 // correct     "Correct"                              Good (Easy offered)
 // accents     "Nearly: watch the accents"            Hard
 // homophone   "Same sound, different spelling"       Hard   (pronunciation dictation only)
-// typo        "Typo? Try once more"                  retry; then correct → Hard
 // wrong       the correct answer, highlighted        Again
+// A one-letter slip counts as wrong: case endings often differ by one letter, and a real
+// typo can be put right with "I was right".
 
 import { Rating } from './scheduler.js';
 
-const FINAL_PUNCT = /[\s.,!?;:…"'“”„»«)(-]+$/u;
+// Punctuation doesn't count anywhere in a typed answer ("przepraszam nie rozumiem" is right).
+const PUNCT = /[.,!?;:…"“”„»«()–—]/gu;
 const ACCENTS = { ą: 'a', ć: 'c', ę: 'e', ł: 'l', ń: 'n', ó: 'o', ś: 's', ź: 'z', ż: 'z' };
 
-/** Trim, lower-case, collapse spaces, drop final punctuation, unify typographic quotes. */
+/** Lower-case, drop punctuation, collapse spaces, unify typographic quotes. */
 export function normalise(s) {
   return String(s ?? '')
     .normalize('NFC')
     .replace(/[’‘]/g, "'")
     .toLocaleLowerCase('pl')
+    .replace(PUNCT, ' ')
     .replace(/\s+/g, ' ')
     .trim()
-    .replace(FINAL_PUNCT, '')
+    .replace(/^-+|-+$/g, '')
     .trim();
 }
 
@@ -52,35 +55,29 @@ export function editDistance(a, b) {
  * Grade a typed answer.
  *   answers: [main answer, ...accepted alternatives]
  *   opts.homophones: treat same-sounding spellings as "homophone" (dictation)
- *   opts.attempt: 1 for the first try, 2 after a "typo" retry
- * Returns { result, expected, rating, retry }.
+ * Returns { result, expected, rating }.
  */
-export function grade(input, answers, { homophones = false, attempt = 1 } = {}) {
+export function grade(input, answers, { homophones = false } = {}) {
   const given = normalise(input);
   const targets = answers.map((a) => ({ raw: a, n: normalise(a) }));
   const main = targets[0];
 
   const exact = targets.find((t) => t.n === given);
   if (exact && given) {
-    return { result: 'correct', expected: exact.raw, rating: attempt === 1 ? Rating.Good : Rating.Hard, retry: false };
+    return { result: 'correct', expected: exact.raw, rating: Rating.Good };
   }
   const acc = targets.find((t) => stripAccents(t.n) === stripAccents(given));
-  if (acc && given) return { result: 'accents', expected: acc.raw, rating: Rating.Hard, retry: false };
+  if (acc && given) return { result: 'accents', expected: acc.raw, rating: Rating.Hard };
 
   if (homophones) {
     const h = targets.find((t) => soundKey(t.n) === soundKey(given));
-    if (h && given) return { result: 'homophone', expected: h.raw, rating: Rating.Hard, retry: false };
-  }
-
-  if (attempt === 1 && given) {
-    const typo = targets.find((t) => [...t.n].length > 4 && editDistance(t.n, given) === 1);
-    if (typo) return { result: 'typo', expected: typo.raw, rating: null, retry: true };
+    if (h && given) return { result: 'homophone', expected: h.raw, rating: Rating.Hard };
   }
 
   // Show the closest accepted answer.
   const closest = targets.reduce((best, t) =>
     editDistance(t.n, given) < editDistance(best.n, given) ? t : best, main);
-  return { result: 'wrong', expected: closest.raw, rating: Rating.Again, retry: false };
+  return { result: 'wrong', expected: closest.raw, rating: Rating.Again };
 }
 
 /**
@@ -107,7 +104,7 @@ export function diffExpected(input, expected) {
   }
   const segs = [];
   b.forEach((ch, k) => {
-    const type = marks[k] || ch === ' ' ? 'same' : 'diff';
+    const type = marks[k] || ch === ' ' || /[.,!?;:…"“”„»«()–—]/u.test(ch) ? 'same' : 'diff';
     const last = segs[segs.length - 1];
     if (last && last.type === type) last.text += ch; else segs.push({ text: ch, type });
   });
@@ -118,7 +115,6 @@ export const MESSAGES = {
   correct: 'Correct',
   accents: 'Nearly: watch the accents',
   homophone: 'Same sound, different spelling',
-  typo: 'Typo? Try once more',
   wrong: 'Not quite',
 };
 
@@ -128,7 +124,7 @@ export const MESSAGES = {
 // doesn't fail the whole sentence, and two words run together ("niewiem") or one word
 // split ("w szystko") are pointed out as word-boundary mistakes.
 //
-// Per expected word: ok | accents | homophone | typo (a slip) | join | split | wrong | missing
+// Per expected word: ok | accents | homophone (slips) | typo (one letter off: a mistake) | join | split | wrong | missing
 // Sentence result     Shown                                   FSRS rating
 // correct             "Correct"                               Good
 // nearly              "Nearly: small slips"                   Hard (only slips)
@@ -152,7 +148,8 @@ function compareWord(given, expected) {
   return 'wrong';
 }
 
-const SLIPS = new Set(['accents', 'homophone', 'typo']);
+// Typos still help line the sentence up, but count as mistakes, not slips.
+const SLIPS = new Set(['accents', 'homophone']);
 const loose = (s) => soundKey(stripAccents(s));
 
 export function gradeSentence(input, answer) {
@@ -169,7 +166,7 @@ export function gradeSentence(input, answer) {
       const opts = [];
       if (i < n && j < m) {
         const c = compareWord(T[j].n, E[i].n);
-        opts.push([c === 'ok' ? 0 : SLIPS.has(c) ? 0.5 : 2, 'sub', c, i + 1, j + 1]);
+        opts.push([c === 'ok' ? 0 : SLIPS.has(c) || c === 'typo' ? 0.5 : 2, 'sub', c, i + 1, j + 1]);
       }
       if (i < n) opts.push([2, 'missing', null, i + 1, j]);
       if (j < m) opts.push([2, 'extra', null, i, j + 1]);
@@ -199,7 +196,7 @@ export function gradeSentence(input, answer) {
     i = s.ni; j = s.nj;
   }
   const slips = words.filter((w) => SLIPS.has(w.status)).length;
-  const mistakes = words.filter((w) => w.status === 'wrong' || w.status === 'missing').length + extras.length + boundaries.length;
+  const mistakes = words.filter((w) => w.status === 'wrong' || w.status === 'typo' || w.status === 'missing').length + extras.length + boundaries.length;
   let result, rating;
   if (mistakes === 0 && slips === 0) { result = 'correct'; rating = Rating.Good; }
   else if (mistakes === 0) { result = 'nearly'; rating = Rating.Hard; }

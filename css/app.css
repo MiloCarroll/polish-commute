@@ -484,7 +484,11 @@ textarea.sentence-input { text-align: left; font-size: 1.15rem; resize: none; }
 .forecast tr.current td { font-weight: 700; background: var(--accent-soft); }
 
 /* Silent mode */
-body.silent .audio-row, body.silent [data-action="say"], body.silent [data-action="play"], body.silent [data-action="slow"] { display: none !important; }
+/* Only the play controls go; words you can tap to hear (lessons, word forms) stay as plain text. */
+body.silent .audio-row, body.silent .icon-btn[data-action="say"], body.silent [data-action="play"], body.silent [data-action="slow"],
+body.silent [data-action="play-all"] { display: none !important; }
+body.silent .chip[data-action="say"] svg { display: none; }
+body.silent .say-word, body.silent .chip[data-action="say"] { cursor: default; border-bottom-color: transparent; }
 .allowance-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
 .allowance-row .allowance { margin: 0; }
 .silent-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 12px; border-radius: 999px;

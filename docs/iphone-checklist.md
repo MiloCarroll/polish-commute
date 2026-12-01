@@ -59,7 +59,7 @@ Tap the **Update available** banner first (or fully close and reopen the app unt
   - [ ] Nothing is autocorrected or auto-capitalised.
   - [ ] ✓ or the keyboard's Go key checks the answer.
   - [ ] Type a word without its accents: "Nearly: watch the accents", with the letters highlighted.
-  - [ ] Make one typo in a longer word: "Typo? Try once more".
+  - [ ] Make one typo in a longer word: marked *Not quite* straight away (no second try); *I was right* if it was only a slip of the finger.
 - [ ] The accent bar never covers the answer box, and nothing hides under the Dynamic Island or home indicator.
 
 **Scheduling**
@@ -83,7 +83,7 @@ Tap the **Update available** banner first. Your 8 starter words keep their progr
 **Exercises** (use headphones)
 - [ ] **Polish → English:** the word plays on its own; *Show answer* shows the meaning, word type (e.g. "feminine noun", "imperfective; pair: zrobić"), a note where there is one, and example sentences you can play. Formal and colloquial words carry a small label.
 - [ ] Core verbs (e.g. *być*, *mieć*): *Present tense* opens a small table of forms.
-- [ ] **English → Polish** (only appears after you've got the Polish → English card right once): type the word with the accent bar; marking works like dictation (accents, typo retry, *I was right*).
+- [ ] **English → Polish** (only appears after you've got the Polish → English card right once): type the word with the accent bar; marking works like dictation (accents, *I was right*; punctuation never counts).
 - [ ] **Listening:** a sentence plays with no text; *Show text* reveals it and its translation; grade yourself.
 - [ ] **Sentence gaps:** a sentence with a blank, its translation, and the word's dictionary form as a hint when the gap needs a different form (e.g. *kot* → *kota*).
 
