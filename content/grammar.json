@@ -1174,6 +1174,7 @@
           ]
         },
         "more": [
+          "A rule of thumb for the \"I\" form: verbs in -ać usually take -am ({{czytam}}, {{czekam}}), -ować takes -uję ({{pracuję}}), -ić and -yć take -ę ({{mówię}}, {{uczę}}), and -eć usually takes -ę ({{widzę}}, {{słyszę}}). The common exceptions are worth learning on their own: {{piszę}}, {{jadę}}, {{idę}}, {{piję}}, {{rozumiem}}, {{umiem}}, {{mam}}.",
           "You can't always tell the group from the infinitive, so learn each new verb with its \"I\" and \"you\" forms. Many verbs in -ować change -owa- to -uj-: -uję, -ujesz: {{pracować}} → {{pracuję, pracujesz}}, {{gotować}} → {{gotuję}}, {{kupować}} → {{kupuję}}.",
           "In group two the stem sometimes changes between \"I\" and \"you\": {{idę, idziesz}} (go on foot), {{jadę, jedziesz}} (go by vehicle), {{biorę, bierzesz}} (take). The \"they\" form goes back to the \"I\" stem: {{idą}}, {{jadą}}, {{biorą}}.",
           "A few very common verbs have -em, -esz: {{rozumiem, rozumiesz}} (understand), and they work like group one ({{rozumiemy, rozumiecie}}, but \"they\" is {{rozumieją}}). {{Jeść}} (eat) and {{wiedzieć}} (know a fact) are irregular: {{jem, jesz, je}} and {{wiem, wiesz, wie}}.",
@@ -1439,7 +1440,8 @@
           "gap": "rozumiem",
           "hint": "rozumieć",
           "alts": [],
-          "reason": "Rozumieć has -em for ja (I): rozumiem."
+          "reason": "Rozumieć has -em for ja (I): rozumiem.",
+          "tip": "rozumieć is one of the few -em verbs: rozumiem, rozumiesz, like umiem, umiesz."
         },
         {
           "id": "g-03-020",
@@ -1449,7 +1451,8 @@
           "gap": "Piszesz",
           "hint": "pisać",
           "alts": [],
-          "reason": "For ty (you), pisać is piszesz."
+          "reason": "For ty (you), pisać is piszesz.",
+          "tip": "pisać → piszę, piszesz: the s becomes sz in every present form."
         },
         {
           "id": "g-03-021",
@@ -1469,7 +1472,8 @@
           "gap": "Jadę",
           "hint": "jechać",
           "alts": [],
-          "reason": "For ja (I), jechać (go by vehicle) is jadę."
+          "reason": "For ja (I), jechać (go by vehicle) is jadę.",
+          "tip": "jechać → jadę, jedziesz: the stem changes. The \"they\" form goes back to the \"I\" stem: jadą."
         },
         {
           "id": "g-03-023",
@@ -1489,7 +1493,8 @@
           "gap": "Pracuję",
           "hint": "pracować",
           "alts": [],
-          "reason": "In pracować, -owa- becomes -uj-: for ja (I) it is pracuję."
+          "reason": "In pracować, -owa- becomes -uj-: for ja (I) it is pracuję.",
+          "tip": "-ować verbs swap -owa- for -uj-: pracować → pracuję, pracujesz."
         },
         {
           "id": "g-03-025",
@@ -1529,7 +1534,8 @@
           "gap": "widzę",
           "hint": "widzieć",
           "alts": [],
-          "reason": "For ja (I), widzieć is widzę."
+          "reason": "For ja (I), widzieć is widzę.",
+          "tip": "Verbs in -ieć mostly take -ę: widzieć → widzę, słyszeć → słyszę. Only a few take -em, like rozumiem."
         },
         {
           "id": "g-03-029",
@@ -1559,7 +1565,8 @@
           "gap": "Uczę",
           "hint": "uczyć się",
           "alts": [],
-          "reason": "For ja (I), uczyć się is uczę się."
+          "reason": "For ja (I), uczyć się is uczę się.",
+          "tip": "uczyć się → uczę się: -yć verbs take -ę for \"I\"."
         },
         {
           "id": "g-03-032",
@@ -1611,7 +1618,8 @@
           "alts": [],
           "reason": "For oni (they), group one ends in -ają: słuchają."
         }
-      ]
+      ],
+      "drillNote": "Rule of thumb for \"I\": -ać → -am (czytam), -ować → -uję (pracuję), -ić/-yć → -ę (mówię, uczę), -eć → usually -ę (widzę). Learn the odd ones: piszę, jadę, idę, piję, rozumiem."
     },
     {
       "id": "g-04",
@@ -2086,6 +2094,888 @@
           "hint": "sól",
           "alts": [],
           "reason": "Sól is feminine but does not end in -a, so it does not change."
+        }
+      ]
+    },
+    {
+      "id": "g-12",
+      "title": "People and animals: -a in the accusative",
+      "lesson": {
+        "summary": "After verbs like mam, widzę and kocham, masculine words for people and animals add -a (Widzę kota), but things stay as they are (Mam klucz).",
+        "body": [
+          "A masculine noun for a person or an animal adds -a as the object of a verb: {{kot}} → {{Widzę kota}}, {{brat}} → {{Mam brata}}, {{lekarz}} → {{Znam lekarza}}. Masculine things don't change at all: {{Mam klucz}}, {{Lubię ser}}, {{Kupuję chleb}}. Animals keep the -a even as food: {{Jem kurczaka}}. Nouns ending in -a, including men's words like {{tata}} and {{kolega}}, take -ę: {{Kocham tatę}}, {{Pytam kolegę}}.",
+          "Many masculine nouns lose an e when they add an ending, the \"vanishing e\". Words in -ek and -ec almost always do: {{dziadek}} → {{dziadka}}, {{wujek}} → {{wujka}}, {{chłopiec}} → {{chłopca}}, {{ojciec}} → {{ojca}}. A few others do too: {{pies}} → {{psa}}, {{szwagier}} → {{szwagra}}."
+        ],
+        "table": {
+          "caption": "Person or animal, or thing?",
+          "head": [
+            "Word",
+            "Object of a verb"
+          ],
+          "rows": [
+            [
+              "{{kot}}",
+              "{{Widzę kota.}}"
+            ],
+            [
+              "{{brat}}",
+              "{{Mam brata.}}"
+            ],
+            [
+              "{{dziadek}}",
+              "{{Widzę dziadka.}}"
+            ],
+            [
+              "{{pies}}",
+              "{{Mamy psa.}}"
+            ],
+            [
+              "{{klucz}}",
+              "{{Mam klucz.}}"
+            ],
+            [
+              "{{ser}}",
+              "{{Lubię ser.}}"
+            ],
+            [
+              "{{tata}}",
+              "{{Kocham tatę.}}"
+            ]
+          ]
+        },
+        "more": [
+          "The words that go with the noun change too: {{Znam twojego brata}}, {{Lubię tego pana}}, but {{Lubię ten film}}.",
+          "In the plural the rule is different again; that comes later."
+        ]
+      },
+      "items": [
+        {
+          "id": "g-12-001",
+          "type": "choose",
+          "pl": "Widzę kota.",
+          "en": "I can see the cat.",
+          "gap": "kota",
+          "hint": "kot",
+          "options": [
+            "kot",
+            "kota",
+            "kocie"
+          ],
+          "alts": [],
+          "reason": "Kot is an animal, so it takes -a."
+        },
+        {
+          "id": "g-12-002",
+          "type": "choose",
+          "pl": "Mam klucz.",
+          "en": "I have the key.",
+          "gap": "klucz",
+          "hint": "klucz",
+          "options": [
+            "klucz",
+            "klucza",
+            "kluczu"
+          ],
+          "alts": [],
+          "reason": "A key is a thing: masculine things don't change."
+        },
+        {
+          "id": "g-12-003",
+          "type": "choose",
+          "pl": "Kocham tatę.",
+          "en": "I love Dad.",
+          "gap": "tatę",
+          "hint": "tata",
+          "options": [
+            "tata",
+            "tatę",
+            "taty"
+          ],
+          "alts": [],
+          "reason": "Tata ends in -a, so it takes -ę like feminine nouns."
+        },
+        {
+          "id": "g-12-004",
+          "type": "choose",
+          "pl": "Znasz mojego brata?",
+          "en": "Do you know my brother?",
+          "gap": "brata",
+          "hint": "brat",
+          "options": [
+            "brat",
+            "brata",
+            "bratu"
+          ],
+          "alts": [],
+          "reason": "A person: brat → brata."
+        },
+        {
+          "id": "g-12-005",
+          "type": "choose",
+          "pl": "Lubię ser.",
+          "en": "I like cheese.",
+          "gap": "ser",
+          "hint": "ser",
+          "options": [
+            "ser",
+            "sera",
+            "serze"
+          ],
+          "alts": [],
+          "reason": "Cheese is a thing, so ser stays ser."
+        },
+        {
+          "id": "g-12-006",
+          "type": "choose",
+          "pl": "Widzę dziadka.",
+          "en": "I can see Grandad.",
+          "gap": "dziadka",
+          "hint": "dziadek",
+          "options": [
+            "dziadek",
+            "dziadeka",
+            "dziadka"
+          ],
+          "alts": [],
+          "reason": "Dziadek is a person and loses its e: dziadka."
+        },
+        {
+          "id": "g-12-007",
+          "type": "choose",
+          "pl": "Mamy psa.",
+          "en": "We have a dog.",
+          "gap": "psa",
+          "hint": "pies",
+          "options": [
+            "pies",
+            "piesa",
+            "psa"
+          ],
+          "alts": [],
+          "reason": "Pies is an animal and loses its e: psa."
+        },
+        {
+          "id": "g-12-008",
+          "type": "choose",
+          "pl": "Kupuję chleb.",
+          "en": "I'm buying bread.",
+          "gap": "chleb",
+          "hint": "chleb",
+          "options": [
+            "chleb",
+            "chleba",
+            "chlebie"
+          ],
+          "alts": [],
+          "reason": "Bread is a thing: no change."
+        },
+        {
+          "id": "g-12-009",
+          "type": "choose",
+          "pl": "Odwiedzam wujka.",
+          "en": "I'm visiting my uncle.",
+          "gap": "wujka",
+          "hint": "wujek",
+          "options": [
+            "wujek",
+            "wujeka",
+            "wujka"
+          ],
+          "alts": [],
+          "reason": "Wujek is a person and loses its e: wujka."
+        },
+        {
+          "id": "g-12-010",
+          "type": "choose",
+          "pl": "Znam twojego szwagra.",
+          "en": "I know your brother-in-law.",
+          "gap": "szwagra",
+          "hint": "szwagier",
+          "options": [
+            "szwagier",
+            "szwagiera",
+            "szwagra"
+          ],
+          "alts": [],
+          "reason": "Szwagier is a person and loses its e: szwagra."
+        },
+        {
+          "id": "g-12-011",
+          "type": "choose",
+          "pl": "Mam samochód.",
+          "en": "I have a car.",
+          "gap": "samochód",
+          "hint": "samochód",
+          "options": [
+            "samochód",
+            "samochodu",
+            "samochoda"
+          ],
+          "alts": [],
+          "reason": "A car is a thing: no change."
+        },
+        {
+          "id": "g-12-012",
+          "type": "choose",
+          "pl": "Jem kurczaka.",
+          "en": "I'm eating chicken.",
+          "gap": "kurczaka",
+          "hint": "kurczak",
+          "options": [
+            "kurczak",
+            "kurczaka",
+            "kurczaku"
+          ],
+          "alts": [],
+          "reason": "Animals keep -a even as food: kurczaka."
+        },
+        {
+          "id": "g-12-013",
+          "type": "choose",
+          "pl": "Pytam kolegę.",
+          "en": "I'm asking a colleague.",
+          "gap": "kolegę",
+          "hint": "kolega",
+          "options": [
+            "kolega",
+            "kolegę",
+            "kolegi"
+          ],
+          "alts": [],
+          "reason": "Kolega ends in -a, so it takes -ę."
+        },
+        {
+          "id": "g-12-014",
+          "type": "type",
+          "pl": "Widzę chłopca.",
+          "en": "I can see a boy.",
+          "gap": "chłopca",
+          "hint": "chłopiec",
+          "alts": [],
+          "reason": "Chłopiec is a person and loses its ie: chłopca."
+        },
+        {
+          "id": "g-12-015",
+          "type": "type",
+          "pl": "Mam brata.",
+          "en": "I have a brother.",
+          "gap": "brata",
+          "hint": "brat",
+          "alts": [],
+          "reason": "A person: brat → brata."
+        },
+        {
+          "id": "g-12-016",
+          "type": "type",
+          "pl": "Znam lekarza.",
+          "en": "I know a doctor.",
+          "gap": "lekarza",
+          "hint": "lekarz",
+          "alts": [],
+          "reason": "A person: lekarz → lekarza."
+        },
+        {
+          "id": "g-12-017",
+          "type": "type",
+          "pl": "Mam telefon.",
+          "en": "I have a phone.",
+          "gap": "telefon",
+          "hint": "telefon",
+          "alts": [],
+          "reason": "A phone is a thing: no change."
+        },
+        {
+          "id": "g-12-018",
+          "type": "type",
+          "pl": "Mamy kota.",
+          "en": "We have a cat.",
+          "gap": "kota",
+          "hint": "kot",
+          "alts": [],
+          "reason": "An animal: kot → kota."
+        },
+        {
+          "id": "g-12-019",
+          "type": "type",
+          "pl": "Znam jej syna.",
+          "en": "I know her son.",
+          "gap": "syna",
+          "hint": "syn",
+          "alts": [],
+          "reason": "A person: syn → syna."
+        },
+        {
+          "id": "g-12-020",
+          "type": "type",
+          "pl": "Lubię twojego dziadka.",
+          "en": "I like your grandad.",
+          "gap": "dziadka",
+          "hint": "dziadek",
+          "alts": [],
+          "reason": "Dziadek loses its e: dziadka."
+        },
+        {
+          "id": "g-12-021",
+          "type": "type",
+          "pl": "Kupujemy stół.",
+          "en": "We're buying a table.",
+          "gap": "stół",
+          "hint": "stół",
+          "alts": [],
+          "reason": "A table is a thing: no change."
+        },
+        {
+          "id": "g-12-022",
+          "type": "type",
+          "pl": "Widzę psa.",
+          "en": "I can see a dog.",
+          "gap": "psa",
+          "hint": "pies",
+          "alts": [],
+          "reason": "Pies loses its e: psa."
+        },
+        {
+          "id": "g-12-023",
+          "type": "type",
+          "pl": "Odwiedzamy wujka.",
+          "en": "We're visiting our uncle.",
+          "gap": "wujka",
+          "hint": "wujek",
+          "alts": [],
+          "reason": "Wujek loses its e: wujka."
+        },
+        {
+          "id": "g-12-024",
+          "type": "type",
+          "pl": "Kupuję kurczaka.",
+          "en": "I'm buying a chicken.",
+          "gap": "kurczaka",
+          "hint": "kurczak",
+          "alts": [],
+          "reason": "Animals keep -a even as food: kurczaka."
+        },
+        {
+          "id": "g-12-025",
+          "type": "type",
+          "pl": "Pytam tatę.",
+          "en": "I'm asking Dad.",
+          "gap": "tatę",
+          "hint": "tata",
+          "alts": [],
+          "reason": "Tata ends in -a, so it takes -ę."
+        },
+        {
+          "id": "g-12-026",
+          "type": "type",
+          "pl": "Kocham ojca.",
+          "en": "I love my father.",
+          "gap": "ojca",
+          "hint": "ojciec",
+          "alts": [],
+          "reason": "Ojciec loses its ie: ojca."
+        },
+        {
+          "id": "g-12-027",
+          "type": "type",
+          "pl": "Biorę klucz.",
+          "en": "I'm taking the key.",
+          "gap": "klucz",
+          "hint": "klucz",
+          "alts": [],
+          "reason": "A key is a thing: no change."
+        },
+        {
+          "id": "g-12-028",
+          "type": "type",
+          "pl": "Zapraszam szwagra.",
+          "en": "I'm inviting my brother-in-law.",
+          "gap": "szwagra",
+          "hint": "szwagier",
+          "alts": [],
+          "reason": "Szwagier loses its e: szwagra."
+        },
+        {
+          "id": "g-12-029",
+          "type": "type",
+          "pl": "Znam tego pana.",
+          "en": "I know this man.",
+          "gap": "pana",
+          "hint": "pan",
+          "alts": [],
+          "reason": "A person: pan → pana."
+        },
+        {
+          "id": "g-12-030",
+          "type": "type",
+          "pl": "Lubię ten film.",
+          "en": "I like this film.",
+          "gap": "film",
+          "hint": "film",
+          "alts": [],
+          "reason": "A film is a thing: no change."
+        },
+        {
+          "id": "g-12-031",
+          "type": "type",
+          "pl": "Widzę konia.",
+          "en": "I can see a horse.",
+          "gap": "konia",
+          "hint": "koń",
+          "alts": [],
+          "reason": "An animal: koń → konia (ń is written ni before a vowel)."
+        },
+        {
+          "id": "g-12-032",
+          "type": "type",
+          "pl": "Mam kolegę z pracy.",
+          "en": "I have a friend from work.",
+          "gap": "kolegę",
+          "hint": "kolega",
+          "alts": [],
+          "reason": "Kolega ends in -a, so it takes -ę."
+        }
+      ]
+    },
+    {
+      "id": "g-13",
+      "title": "Formal \"you\": pan, pani, państwo",
+      "lesson": {
+        "summary": "With her parents and older people, \"you\" is pan (to a man), pani (to a woman) or państwo (to a couple or group), with the he/she form of the verb (the they form for państwo).",
+        "body": [
+          "Polite Polish doesn't use {{ty}}. Instead you say {{pan}}, {{pani}} or {{państwo}}, a bit like \"Would madam like…\". The verb takes the he/she form: {{Czy pani ma czas?}} (Do you have time?), {{Co pan robi?}} (What are you doing?). With {{państwo}} it takes the they form: {{Czy państwo mają czas?}}",
+          "These words change like nouns, and they also replace {{cię}}, {{ci}} and {{tobą}}: {{Dziękuję panu}} (not {{Dziękuję ci}}), {{Miło panią poznać}}, {{Czy mogę z panią porozmawiać?}} The table shows the forms you need most."
+        ],
+        "table": {
+          "caption": "The forms you need most",
+          "head": [
+            "",
+            "to a man",
+            "to a woman",
+            "to a couple"
+          ],
+          "rows": [
+            [
+              "you",
+              "{{pan}}",
+              "{{pani}}",
+              "{{państwo}}"
+            ],
+            [
+              "I see you",
+              "{{Widzę pana.}}",
+              "{{Widzę panią.}}",
+              "{{Widzę państwa.}}"
+            ],
+            [
+              "thank you",
+              "{{Dziękuję panu.}}",
+              "{{Dziękuję pani.}}",
+              "{{Dziękuję państwu.}}"
+            ],
+            [
+              "for you",
+              "{{dla pana}}",
+              "{{dla pani}}",
+              "{{dla państwa}}"
+            ],
+            [
+              "with you",
+              "{{z panem}}",
+              "{{z panią}}",
+              "{{z państwem}}"
+            ]
+          ]
+        },
+        "more": [
+          "If her parents suggest it ({{Mów mi po imieniu}}, \"call me by my first name\"), you can switch to {{ty}} with them.",
+          "Pan and pani also mean \"Mr\" and \"Mrs\": {{pan Adam}}, {{pani Ewa}}."
+        ]
+      },
+      "items": [
+        {
+          "id": "g-13-001",
+          "type": "choose",
+          "pl": "Czy pani ma czas?",
+          "en": "Do you have time? (to a woman)",
+          "gap": "pani",
+          "hint": null,
+          "options": [
+            "pani",
+            "ty",
+            "cię"
+          ],
+          "alts": [],
+          "reason": "To a woman, polite \"you\" is pani, with the he/she verb ma."
+        },
+        {
+          "id": "g-13-002",
+          "type": "choose",
+          "pl": "Co pan robi?",
+          "en": "What are you doing? (to a man)",
+          "gap": "robi",
+          "hint": "robić",
+          "options": [
+            "robisz",
+            "robi",
+            "robią"
+          ],
+          "alts": [],
+          "reason": "With pan, the verb takes the he/she form: robi."
+        },
+        {
+          "id": "g-13-003",
+          "type": "choose",
+          "pl": "Czy państwo mają ochotę na kawę?",
+          "en": "Would you like some coffee? (to a couple)",
+          "gap": "mają",
+          "hint": "mieć",
+          "options": [
+            "macie",
+            "mają",
+            "ma"
+          ],
+          "alts": [],
+          "reason": "Państwo takes the they form: mają."
+        },
+        {
+          "id": "g-13-004",
+          "type": "choose",
+          "pl": "Jak się pani czuje?",
+          "en": "How are you feeling? (to a woman)",
+          "gap": "czuje",
+          "hint": "czuć się",
+          "options": [
+            "czujesz",
+            "czuje",
+            "czują"
+          ],
+          "alts": [],
+          "reason": "With pani, the he/she form: czuje."
+        },
+        {
+          "id": "g-13-005",
+          "type": "choose",
+          "pl": "Dziękuję panu.",
+          "en": "Thank you. (to a man)",
+          "gap": "panu",
+          "hint": "pan",
+          "options": [
+            "pan",
+            "panu",
+            "pana"
+          ],
+          "alts": [],
+          "reason": "Dziękować takes the dative: pan → panu."
+        },
+        {
+          "id": "g-13-006",
+          "type": "choose",
+          "pl": "Dziękuję pani.",
+          "en": "Thank you. (to a woman)",
+          "gap": "pani",
+          "hint": "pani",
+          "options": [
+            "pani",
+            "panią",
+            "ci"
+          ],
+          "alts": [],
+          "reason": "Dziękować takes the dative; for a woman it is pani."
+        },
+        {
+          "id": "g-13-007",
+          "type": "choose",
+          "pl": "Bardzo mi miło pana poznać.",
+          "en": "Very nice to meet you. (to a man)",
+          "gap": "pana",
+          "hint": "pan",
+          "options": [
+            "pan",
+            "pana",
+            "panu"
+          ],
+          "alts": [],
+          "reason": "Poznać takes the accusative: pana."
+        },
+        {
+          "id": "g-13-008",
+          "type": "choose",
+          "pl": "Czy może pani powtórzyć?",
+          "en": "Could you repeat that? (to a woman)",
+          "gap": "może",
+          "hint": "móc",
+          "options": [
+            "możesz",
+            "może",
+            "mogą"
+          ],
+          "alts": [],
+          "reason": "With pani, the he/she form: może."
+        },
+        {
+          "id": "g-13-009",
+          "type": "choose",
+          "pl": "Czy pan mówi po angielsku?",
+          "en": "Do you speak English? (to a man)",
+          "gap": "mówi",
+          "hint": "mówić",
+          "options": [
+            "mówisz",
+            "mówi",
+            "mówią"
+          ],
+          "alts": [],
+          "reason": "With pan, the he/she form: mówi."
+        },
+        {
+          "id": "g-13-010",
+          "type": "choose",
+          "pl": "Mam prezent dla pani.",
+          "en": "I have a present for you. (to a woman)",
+          "gap": "pani",
+          "hint": "pani",
+          "options": [
+            "pani",
+            "panią",
+            "ciebie"
+          ],
+          "alts": [],
+          "reason": "Dla takes the genitive; for a woman it is pani."
+        },
+        {
+          "id": "g-13-011",
+          "type": "choose",
+          "pl": "Czy mogę z panią porozmawiać?",
+          "en": "May I talk to you? (to a woman)",
+          "gap": "panią",
+          "hint": "pani",
+          "options": [
+            "pani",
+            "panią",
+            "tobą"
+          ],
+          "alts": [],
+          "reason": "Z (with) takes the instrumental: z panią."
+        },
+        {
+          "id": "g-13-012",
+          "type": "choose",
+          "pl": "Czy państwo są głodni?",
+          "en": "Are you hungry? (to a couple)",
+          "gap": "są",
+          "hint": "być",
+          "options": [
+            "jesteście",
+            "są",
+            "jest"
+          ],
+          "alts": [],
+          "reason": "Państwo takes the they form: są."
+        },
+        {
+          "id": "g-13-013",
+          "type": "choose",
+          "pl": "Skąd pan jest?",
+          "en": "Where are you from? (to a man)",
+          "gap": "jest",
+          "hint": "być",
+          "options": [
+            "jesteś",
+            "jest",
+            "są"
+          ],
+          "alts": [],
+          "reason": "With pan, the he/she form: jest."
+        },
+        {
+          "id": "g-13-014",
+          "type": "type",
+          "pl": "Czy pani pije kawę?",
+          "en": "Do you drink coffee? (to a woman)",
+          "gap": "pije",
+          "hint": "pić",
+          "alts": [],
+          "reason": "With pani, the he/she form: pije."
+        },
+        {
+          "id": "g-13-015",
+          "type": "type",
+          "pl": "Co pan czyta?",
+          "en": "What are you reading? (to a man)",
+          "gap": "czyta",
+          "hint": "czytać",
+          "alts": [],
+          "reason": "With pan, the he/she form: czyta."
+        },
+        {
+          "id": "g-13-016",
+          "type": "type",
+          "pl": "Gdzie państwo mieszkają?",
+          "en": "Where do you live? (to a couple)",
+          "gap": "mieszkają",
+          "hint": "mieszkać",
+          "alts": [],
+          "reason": "Państwo takes the they form: mieszkają."
+        },
+        {
+          "id": "g-13-017",
+          "type": "type",
+          "pl": "Czy pan ma dzieci?",
+          "en": "Do you have children? (to a man)",
+          "gap": "ma",
+          "hint": "mieć",
+          "alts": [],
+          "reason": "With pan, the he/she form: ma."
+        },
+        {
+          "id": "g-13-018",
+          "type": "type",
+          "pl": "Czy pani wie, gdzie jest dworzec?",
+          "en": "Do you know where the station is? (to a woman)",
+          "gap": "wie",
+          "hint": "wiedzieć",
+          "alts": [],
+          "reason": "With pani, the he/she form: wie."
+        },
+        {
+          "id": "g-13-019",
+          "type": "type",
+          "pl": "Dziękuję państwu.",
+          "en": "Thank you. (to a couple)",
+          "gap": "państwu",
+          "hint": "państwo",
+          "alts": [],
+          "reason": "Dziękować takes the dative: państwu."
+        },
+        {
+          "id": "g-13-020",
+          "type": "type",
+          "pl": "Czy mogę panu pomóc?",
+          "en": "Can I help you? (to a man)",
+          "gap": "panu",
+          "hint": "pan",
+          "alts": [],
+          "reason": "Pomóc takes the dative: panu."
+        },
+        {
+          "id": "g-13-021",
+          "type": "type",
+          "pl": "Miło panią poznać.",
+          "en": "Nice to meet you. (to a woman)",
+          "gap": "panią",
+          "hint": "pani",
+          "alts": [],
+          "reason": "Poznać takes the accusative: panią."
+        },
+        {
+          "id": "g-13-022",
+          "type": "type",
+          "pl": "Czy pan lubi pierogi?",
+          "en": "Do you like pierogi? (to a man)",
+          "gap": "lubi",
+          "hint": "lubić",
+          "alts": [],
+          "reason": "With pan, the he/she form: lubi."
+        },
+        {
+          "id": "g-13-023",
+          "type": "type",
+          "pl": "Jak się pan czuje?",
+          "en": "How are you feeling? (to a man)",
+          "gap": "czuje",
+          "hint": "czuć się",
+          "alts": [],
+          "reason": "With pan, the he/she form: czuje."
+        },
+        {
+          "id": "g-13-024",
+          "type": "type",
+          "pl": "Czy państwo chcą herbaty?",
+          "en": "Would you like some tea? (to a couple)",
+          "gap": "chcą",
+          "hint": "chcieć",
+          "alts": [],
+          "reason": "Państwo takes the they form: chcą."
+        },
+        {
+          "id": "g-13-025",
+          "type": "type",
+          "pl": "Co pani gotuje?",
+          "en": "What are you cooking? (to a woman)",
+          "gap": "gotuje",
+          "hint": "gotować",
+          "alts": [],
+          "reason": "With pani, the he/she form; -ować → -uje: gotuje."
+        },
+        {
+          "id": "g-13-026",
+          "type": "type",
+          "pl": "To dla pana.",
+          "en": "It's for you. (to a man)",
+          "gap": "pana",
+          "hint": "pan",
+          "alts": [],
+          "reason": "Dla takes the genitive: pana."
+        },
+        {
+          "id": "g-13-027",
+          "type": "type",
+          "pl": "Czy pani rozumie?",
+          "en": "Do you understand? (to a woman)",
+          "gap": "rozumie",
+          "hint": "rozumieć",
+          "alts": [],
+          "reason": "With pani, the he/she form: rozumie."
+        },
+        {
+          "id": "g-13-028",
+          "type": "type",
+          "pl": "Czy idzie pan z nami?",
+          "en": "Are you coming with us? (to a man)",
+          "gap": "idzie",
+          "hint": "iść",
+          "alts": [],
+          "reason": "With pan, the he/she form: idzie."
+        },
+        {
+          "id": "g-13-029",
+          "type": "type",
+          "pl": "Czy państwo idą na spacer?",
+          "en": "Are you going for a walk? (to a couple)",
+          "gap": "idą",
+          "hint": "iść",
+          "alts": [],
+          "reason": "Państwo takes the they form: idą."
+        },
+        {
+          "id": "g-13-030",
+          "type": "type",
+          "pl": "Czy pani jest zmęczona?",
+          "en": "Are you tired? (to a woman)",
+          "gap": "jest",
+          "hint": "być",
+          "alts": [],
+          "reason": "With pani, the he/she form: jest."
+        },
+        {
+          "id": "g-13-031",
+          "type": "type",
+          "pl": "Przepraszam pana.",
+          "en": "Excuse me, sir.",
+          "gap": "pana",
+          "hint": "pan",
+          "alts": [],
+          "reason": "Przepraszać takes the accusative: pana."
+        },
+        {
+          "id": "g-13-032",
+          "type": "type",
+          "pl": "Chętnie pójdę z panem.",
+          "en": "I'd be glad to go with you. (to a man)",
+          "gap": "panem",
+          "hint": "pan",
+          "alts": [],
+          "reason": "Z (with) takes the instrumental: z panem."
         }
       ]
     },

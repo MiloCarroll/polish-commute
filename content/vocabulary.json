@@ -150,7 +150,8 @@
               "en": "See you on Saturday!",
               "gap": "Do zobaczenia"
             }
-          ]
+          ],
+          "tip": "Do zobaczenia: \"until seeing (each other)\", for people you will see again. Do widzenia is the politer \"goodbye\"."
         },
         {
           "id": "v-0101",
@@ -370,7 +371,8 @@
               "en": "Hey, how are you doing?",
               "gap": "co u ciebie"
             }
-          ]
+          ],
+          "tip": "Two words: u (at, with) + ciebie (you). Ci before a vowel sounds like ć, so it is ciebie, never czebie."
         },
         {
           "id": "v-0111",
@@ -483,7 +485,8 @@
               "en": "– Sorry! – No problem.",
               "gap": "Nic nie szkodzi"
             }
-          ]
+          ],
+          "tip": "Literally \"nothing harms\": nic (nothing) + nie szkodzi (doesn't harm). Szkoda (what a pity) is the same word family. Spelt sz-k-o-dz-i."
         },
         {
           "id": "v-0116",
@@ -5491,7 +5494,8 @@
               "en": "When are you coming back?",
               "gap": "Kiedy"
             }
-          ]
+          ],
+          "tip": "Kiedy: k + ie + dy, said \"KYEH-dy\". Think \"key Eddie: when?\""
         },
         {
           "id": "v-0905",
@@ -6130,7 +6134,8 @@
               "en": "Do you know where the keys are?",
               "gap": "Wiesz"
             }
-          ]
+          ],
+          "tip": "The infinitive keeps dzi (wie-dzieć), but the present is short: wiem, wiesz, wie, like jem, jesz, je."
         },
         {
           "id": "v-1008",
@@ -6240,7 +6245,8 @@
               "en": "I have to go now.",
               "gap": "Muszę"
             }
-          ]
+          ],
+          "tip": "musieć → muszę: s becomes sz before -ę, just like prosić → proszę. The u never changes in any form (musisz, musi), so it is never ó."
         },
         {
           "id": "v-1011",

@@ -112,3 +112,22 @@ test('conversation lines split for build-up at a sentence end, a comma, or the m
   assert.equal(splitForBuildUp('Sama pani je zrobiła?').length, 2);
   assert.equal(splitForBuildUp('Dziękuję, nawzajem.'), null);
 });
+
+test('gap cards: typing the whole sentence still counts the gap word', async () => {
+  const { extractGap } = await import('../js/grading.js');
+  assert.equal(extractGap('jadę do pracy', '', ' do pracy.'), 'jadę');
+  assert.equal(extractGap('Nie widzę klucza.', 'Nie ', ' klucza.'), 'widzę');
+  assert.equal(extractGap('widzę', 'Nie ', ' klucza.'), 'widzę');
+  assert.equal(extractGap('do pracy', '', ' do pracy.'), 'do pracy', 'nothing left: leave the answer as typed');
+  assert.equal(grade(extractGap('jadę do pracy', '', ' do pracy.'), ['Jadę']).result, 'correct');
+});
+
+test('stubborn cards: times wrong, and a start of first letters', async () => {
+  const { timesWrong, cueFor, STUBBORN } = await import('../js/grading.js');
+  assert.equal(timesWrong(null), 0);
+  assert.equal(timesWrong({ reps: 6, successes: 2 }), 4);
+  assert.equal(timesWrong({ reps: 3 }), 3);
+  assert.equal(STUBBORN, 4);
+  assert.equal(cueFor('nic nie szkodzi.'), 'n _ _   n _ _   s _ _ _ _ _ _');
+  assert.equal(cueFor('Widzę'), 'W _ _ _ _');
+});

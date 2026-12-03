@@ -4,7 +4,7 @@
 // `head` is the small counts line shown above every card.
 // Lookup: EXERCISES[`${module}/${kind}`] first, then EXERCISES[kind].
 import { Rating, previewIntervals } from './scheduler.js';
-import { grade, diffExpected, normalise, MESSAGES, gradeSentence, SENTENCE_MESSAGES, splitForBuildUp } from './grading.js';
+import { grade, diffExpected, normalise, MESSAGES, gradeSentence, SENTENCE_MESSAGES, splitForBuildUp, extractGap, timesWrong, STUBBORN, cueFor } from './grading.js';
 import { render, esc, speakerIcon, onAction, $ } from './ui.js';
 import { attachAccentBar, hideAccentBar } from './accentbar.js';
 import { resolveExample, resolveDrill, gapExample, splitGap, resolveLine, roleLabel } from './variants.js';
@@ -128,6 +128,21 @@ export function itemDetails(item, { showWord = true } = {}) {
     ${exs.map(({ r, g }) => exampleHtml(r, true, g)).join('')}`;
 }
 
+// ---- Stubborn cards ---------------------------------------------------------
+
+const isStubborn = (ctx) => timesWrong(state.records.get(ctx.def.id)) >= STUBBORN;
+
+/** Help shown on a card that keeps going wrong: its tip (if any) and a start. */
+function stubbornHelp(ctx, answer) {
+  if (!isStubborn(ctx)) return '';
+  const tip = ctx.item?.tip;
+  if (!tip && !answer) return '';
+  return `<div class="stubborn small">
+    ${tip ? `<p><strong>A tricky one.</strong> ${esc(tip)}</p>` : ''}
+    ${answer ? `<p>${tip ? '' : '<strong>A tricky one.</strong> '}A start: <span class="pl cue" lang="pl">${esc(cueFor(answer))}</span></p>` : ''}
+  </div>`;
+}
+
 // ---- Shared typed-answer flow ---------------------------------------------
 
 /**
@@ -139,12 +154,13 @@ export function itemDetails(item, { showWord = true } = {}) {
  *   afterHtml(g): extra HTML shown after grading
  *   speak:     text to speak after grading, or a function (g) → text, or one that plays it
  */
-function typedCard(ctx, { body, answers, homophones = false, afterHtml = () => '', speak, autoplayText, handlers = {} }) {
+function typedCard(ctx, { body, answers, homophones = false, afterHtml = () => '', speak, autoplayText, handlers = {}, gapParts = null, help = true }) {
   render({
     title: ctx.title, back: ctx.back,
     body: `${ctx.head}
       <div class="card study">
         ${body}
+        ${help ? stubbornHelp(ctx, answers[0]) : ''}
         <form id="typed-form" class="answer-form" autocomplete="off">
           <input id="typed-input" class="answer-input" type="text" lang="pl" enterkeyhint="go"
             autocorrect="off" autocapitalize="off" spellcheck="false" autocomplete="off"
@@ -163,7 +179,9 @@ function typedCard(ctx, { body, answers, homophones = false, afterHtml = () => '
   function check() {
     if (input.disabled) return;
     if (!input.value.trim()) { input.focus(); return; }
-    const g = grade(input.value, answers, { homophones });
+    // On gap cards, typing the whole sentence still counts the word in the gap.
+    const given = gapParts ? extractGap(input.value, gapParts.before, gapParts.after) : input.value;
+    const g = grade(given, answers, { homophones });
     const fb = $('#feedback');
     fb.hidden = false;
     detach();
@@ -261,6 +279,7 @@ function gap(ctx) {
       <p class="sentence pl" lang="pl">${esc(parts.before)}<span class="blank">&nbsp;?&nbsp;</span>${esc(parts.after)}</p>
       <p class="muted">${esc(ex.en)}${ex.speaker === 'partner' ? ' <span class="small">(your partner says)</span>' : ''}</p>`,
     answers: [ex.gap, ...(ex.gapAlts ?? [])],
+    gapParts: parts,
     speak: () => tts.speak(ex.pl, { gender: exG }),
     afterHtml: () => `
       <p class="pl" lang="pl">${esc(parts.before)}<strong>${esc(ex.gap)}</strong>${esc(parts.after)}</p>
@@ -483,6 +502,77 @@ function vsay(ctx) {
   });
 }
 
+// ---- Vocabulary: verb forms (type the "I", "you" and "they" forms) ----------
+
+const FORM_ROWS = [['ja', 'I'], ['ty', 'you'], ['oni', 'they']];
+
+function vforms(ctx) {
+  const { item } = ctx;
+  render({
+    title: ctx.title, back: ctx.back,
+    body: `${ctx.head}
+      <div class="card study">
+        <p class="question">Present tense of</p>
+        <p class="prompt pl" lang="pl">${esc(item.pl)} <span class="muted small">(${esc(item.en)})</span></p>
+        ${stubbornHelp(ctx, '')}
+        <form id="forms-form" class="forms-form" autocomplete="off">
+          ${FORM_ROWS.map(([p, en], i) => `
+            <label class="form-row"><span class="who">${p} <span class="muted small">(${en})</span></span>
+              <input class="answer-input" data-i="${i}" type="text" lang="pl" enterkeyhint="${i < 2 ? 'next' : 'go'}"
+                autocorrect="off" autocapitalize="off" spellcheck="false" autocomplete="off" aria-label="${en}">
+              <span class="form-mark" aria-live="polite"></span></label>`).join('')}
+        </form>
+        <div id="feedback" hidden></div>
+      </div>`,
+    actions: `<button class="btn primary" data-action="check">Check</button>`,
+  });
+  const inputs = [...document.querySelectorAll('#forms-form input')];
+  const detach = inputs.map((inp) => attachAccentBar(inp, () => check()));
+  inputs.forEach((inp, i) => inp.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    if (i < inputs.length - 1) inputs[i + 1].focus(); else check();
+  }));
+  $('#forms-form').addEventListener('submit', (e) => { e.preventDefault(); check(); });
+
+  function check() {
+    if (inputs[0].disabled) return;
+    const empty = inputs.find((inp) => !inp.value.trim());
+    if (empty) { empty.focus(); return; }
+    detach.forEach((d) => d());
+    inputs.forEach((inp) => { inp.blur(); inp.disabled = true; });
+    hideAccentBar();
+    const results = FORM_ROWS.map(([p], i) => grade(inputs[i].value, [item.forms[p]]));
+    results.forEach((g, i) => {
+      const mark = inputs[i].parentElement.querySelector('.form-mark');
+      mark.className = `form-mark ${g.result === 'correct' ? 'ok' : g.result === 'wrong' ? 'bad' : 'warn'}`;
+      mark.textContent = g.result === 'correct' ? '✓' : g.result === 'wrong' ? '✗' : '~';
+      if (g.result !== 'correct') {
+        mark.insertAdjacentHTML('afterend', `<span class="form-fix pl" lang="pl">${esc(item.forms[FORM_ROWS[i][0]])}</span>`);
+      }
+    });
+    const wrong = results.filter((g) => g.result === 'wrong').length;
+    const slips = results.filter((g) => g.result !== 'correct' && g.result !== 'wrong').length;
+    const rating = wrong ? Rating.Again : slips ? Rating.Hard : Rating.Good;
+    const correct = !wrong && !slips;
+    const fb = $('#feedback');
+    fb.hidden = false;
+    fb.innerHTML = `
+      <p class="verdict ${correct ? 'ok' : wrong ? 'bad' : 'warn'}">${correct ? 'Correct' : wrong ? 'Not quite' : 'Nearly: watch the accents'}</p>
+      ${formsTable(item).replace('<details class="forms">', '<details class="forms" open>')}`;
+    document.getElementById('actions').innerHTML = outcomeActions(rating, correct);
+    tts.speak(FORM_ROWS.map(([p]) => item.forms[p]).join(', '));
+    fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    const typed = FORM_ROWS.map(([p], i) => `${p}=${inputs[i].value.trim()}`).join('; ');
+    onAction({
+      say: sayEl,
+      finish: guard((b) => ctx.done(Number(b.dataset.rating), answerLog(typed, wrong ? 'wrong' : slips ? 'accents' : 'correct'))),
+    });
+  }
+  onAction({ say: sayEl, check: () => check() });
+  inputs[0].focus();
+}
+
 // ---- Vocabulary: contrast (which of these look-alikes fits the situation?) ---
 
 function contrast(ctx) {
@@ -591,8 +681,10 @@ function dsay(ctx) {
 
   // Until a line has been got right once, build it up: first part (with the rest shown),
   // second part (with the first shown), then the whole line, which is the one marked.
+  // Also for a line that keeps going wrong, while it's being relearnt (not when it's simply due).
   const record = state.records.get(ctx.def.id);
-  const parts = (record?.successes ?? 0) > 0 ? null : splitForBuildUp(line.pl);
+  const relearning = record && record.state !== 2 && timesWrong(record) >= STUBBORN;
+  const parts = (record?.successes ?? 0) > 0 && !relearning ? null : splitForBuildUp(line.pl);
   if (!parts) { whole(); return; }
   const [first, second] = parts;
   const step = (n, answer, shown) => typedSentenceCard(ctx, {
@@ -722,9 +814,13 @@ function stress(ctx) {
 /** Shared prompt: sentence with a blank, base-form hint and translation. */
 function drillPrompt(d, ctx, gender = null) {
   const parts = splitGap(d.pl, d.gap);
+  // A topic's rule of thumb, shown on its drills until each is got right twice (or keeps going wrong).
+  const rec = state.records.get(ctx.def.id);
+  const note = ctx.topic.drillNote && ((rec?.successes ?? 0) < 2 || isStubborn(ctx))
+    ? `<p class="rule small">${esc(ctx.topic.drillNote)}</p>` : '';
   return {
     parts,
-    html: `
+    html: `${note}
       <p class="question">${esc(d.prompt ?? (d.type === 'choose' ? 'Choose the right form' : 'Fill the gap'))}</p>
       <p class="sentence pl" lang="pl">${esc(parts.before)}<span class="blank">&nbsp;?&nbsp;</span>${esc(parts.after)}${d.hint ? ` <span class="hint-word">(${esc(d.hint)})</span>` : ''}</p>
       <p class="muted">${esc(d.en)}${d.speaker === 'partner' ? ' <span class="small">(your partner says)</span>' : ''}</p>`,
@@ -772,6 +868,7 @@ function gtype(ctx) {
   typedCard(ctx, {
     body: p.html,
     answers: [d.gap, ...(d.alts ?? [])],
+    gapParts: p.parts,
     speak: () => tts.speak(d.pl, { gender: dG }),
     afterHtml: (g) => `${p.full}${p.why(g.result === 'correct')}`,
   });
@@ -788,6 +885,7 @@ export const EXERCISES = {
   'vocabulary/sdict': sdict,
   'vocabulary/say': vsay,
   'vocabulary/contrast': contrast,
+  'vocabulary/forms': vforms,
   'dialogues/listen': dlisten,
   'dialogues/say': dsay,
   'pronunciation/listen': listen,

@@ -1971,6 +1971,203 @@
       ]
     },
     {
+      "id": "pr-13",
+      "title": "Spelling words you know: sz, cz, ch, and ó or o",
+      "lesson": {
+        "summary": "Hear words you already know and spell them, focusing on sz, cz and ch, and on when ó turns back into o.",
+        "body": [
+          "{{sz}} is the \"sh\" in {{proszę}}, {{słyszę}} and {{muszę}}. {{cz}} is the \"ch\" in {{czekam}} and {{cześć}}. {{ch}} is the throaty sound in {{chleb}} and {{chcę}}. Before a vowel, {{ci}} sounds like ć, so \"at your place\" is {{u ciebie}}, two words, with ci.",
+          "{{ó}} sounds exactly like {{u}}. It usually appears where another form of the same word has {{o}}: {{wieczór}} but {{wieczorem}}, {{stół}} but {{na stole}}, {{pokój}} but {{w pokoju}}, {{mogę}} and {{pomóc}}. If no form of the word has an o, write u: {{muszę}}, {{musisz}}."
+        ]
+      },
+      "items": [
+        {
+          "id": "pr-13-001",
+          "pl": "proszę",
+          "en": "please; here you are",
+          "cards": [
+            "dict"
+          ]
+        },
+        {
+          "id": "pr-13-002",
+          "pl": "słyszę",
+          "en": "I hear",
+          "cards": [
+            "dict"
+          ]
+        },
+        {
+          "id": "pr-13-003",
+          "pl": "muszę",
+          "en": "I must",
+          "cards": [
+            "dict"
+          ]
+        },
+        {
+          "id": "pr-13-004",
+          "pl": "szkoda",
+          "en": "what a pity",
+          "cards": [
+            "dict"
+          ]
+        },
+        {
+          "id": "pr-13-005",
+          "pl": "nic nie szkodzi",
+          "en": "never mind",
+          "cards": [
+            "dict"
+          ]
+        },
+        {
+          "id": "pr-13-006",
+          "pl": "wszystkiego najlepszego",
+          "en": "all the best",
+          "cards": [
+            "dict"
+          ]
+        },
+        {
+          "id": "pr-13-007",
+          "pl": "czekam",
+          "en": "I'm waiting",
+          "cards": [
+            "dict"
+          ]
+        },
+        {
+          "id": "pr-13-008",
+          "pl": "cześć",
+          "en": "hi; bye",
+          "cards": [
+            "dict"
+          ]
+        },
+        {
+          "id": "pr-13-009",
+          "pl": "chleb",
+          "en": "bread",
+          "cards": [
+            "dict"
+          ]
+        },
+        {
+          "id": "pr-13-010",
+          "pl": "chcę",
+          "en": "I want",
+          "cards": [
+            "dict"
+          ]
+        },
+        {
+          "id": "pr-13-011",
+          "pl": "u ciebie",
+          "en": "at your place; with you",
+          "cards": [
+            "dict"
+          ]
+        },
+        {
+          "id": "pr-13-012",
+          "pl": "cieszę się",
+          "en": "I'm glad",
+          "cards": [
+            "dict"
+          ]
+        },
+        {
+          "id": "pr-13-013",
+          "pl": "wieczór",
+          "en": "evening",
+          "cards": [
+            "dict"
+          ]
+        },
+        {
+          "id": "pr-13-014",
+          "pl": "wieczorem",
+          "en": "in the evening",
+          "cards": [
+            "dict"
+          ]
+        },
+        {
+          "id": "pr-13-015",
+          "pl": "stół",
+          "en": "table",
+          "cards": [
+            "dict"
+          ]
+        },
+        {
+          "id": "pr-13-016",
+          "pl": "na stole",
+          "en": "on the table",
+          "cards": [
+            "dict"
+          ]
+        },
+        {
+          "id": "pr-13-017",
+          "pl": "pokój",
+          "en": "room",
+          "cards": [
+            "dict"
+          ]
+        },
+        {
+          "id": "pr-13-018",
+          "pl": "w pokoju",
+          "en": "in the room",
+          "cards": [
+            "dict"
+          ]
+        },
+        {
+          "id": "pr-13-019",
+          "pl": "pomóc",
+          "en": "to help",
+          "cards": [
+            "dict"
+          ]
+        },
+        {
+          "id": "pr-13-020",
+          "pl": "mogę",
+          "en": "I can",
+          "cards": [
+            "dict"
+          ]
+        },
+        {
+          "id": "pr-13-021",
+          "pl": "pójdziemy",
+          "en": "we'll go",
+          "cards": [
+            "dict"
+          ]
+        },
+        {
+          "id": "pr-13-022",
+          "pl": "mój",
+          "en": "my (masculine)",
+          "cards": [
+            "dict"
+          ]
+        },
+        {
+          "id": "pr-13-023",
+          "pl": "moja",
+          "en": "my (feminine)",
+          "cards": [
+            "dict"
+          ]
+        }
+      ]
+    },
+    {
       "id": "pr-06",
       "title": "ś, ć, ź, ń and si, ci, zi, ni",
       "lesson": {

@@ -130,3 +130,23 @@ test('words started on an earlier day get their next card before new words start
   const fresh = new Map([['z-rec', { ...applyReview(defs[2], undefined, Rating.Good, today).record, due: today.getTime() + 864e5 }]]);
   assert.equal(pickNext(defs, fresh, 5, today).def.id, 'a-rec');
 });
+
+test('verbs with forms get a forms card after recognition; others do not', () => {
+  const mod = buildModule({ module: 'vocabulary', title: 'V', topics: [{ id: 'v-01', title: 'T', items: [
+    { id: 'v-0101', pl: 'mówić', en: 'to speak', forms: { ja: 'mówię', ty: 'mówisz', on: 'mówi', my: 'mówimy', wy: 'mówicie', oni: 'mówią' } },
+    { id: 'v-0102', pl: 'dom', en: 'house' },
+  ] }] });
+  const forms = mod.defs.filter((d) => d.kind === 'forms');
+  assert.deepEqual(forms.map((d) => d.id), ['v-0101-forms']);
+  assert.deepEqual([forms[0].requires].flat(), ['v-0101-rec']);
+});
+
+test('real content: new drills exist and stubborn tips are attached', async () => {
+  const { readFileSync } = await import('node:fs');
+  const g = JSON.parse(readFileSync(new URL('../content/grammar.json', import.meta.url)));
+  const ids = g.topics.map((t) => t.id);
+  assert.ok(ids.indexOf('g-12') === ids.indexOf('g-04') + 1 && ids.includes('g-13'));
+  assert.ok(g.topics.find((t) => t.id === 'g-03').drillNote);
+  const p = JSON.parse(readFileSync(new URL('../content/pronunciation.json', import.meta.url)));
+  assert.ok(p.topics.find((t) => t.id === 'pr-13').items.every((i) => i.cards.join() === 'dict'));
+});

@@ -498,3 +498,18 @@ body.silent .say-word, body.silent .chip[data-action="say"] { cursor: default; b
 .session-counts .silent-toggle { margin-left: auto; }
 .session-counts .silent-toggle + .flag-btn { margin-left: 0; }
 .silent-toggle svg { flex: none; color: var(--accent); }
+
+/* Verb forms card */
+.forms-form { display: grid; gap: 10px; margin: 12px 0 4px; }
+.form-row { display: grid; grid-template-columns: 5.5em 1fr auto; align-items: center; gap: 8px; }
+.form-row .who { font-weight: 600; }
+.form-row .answer-input { width: 100%; min-width: 0; }
+.form-mark { font-weight: 700; min-width: 1em; text-align: center; }
+.form-mark.ok { color: var(--ok); } .form-mark.bad { color: var(--again); } .form-mark.warn { color: var(--hard); }
+.form-fix { grid-column: 2 / 4; font-weight: 600; color: var(--ok); margin-top: -4px; }
+
+/* Help on cards that keep going wrong, and a topic's rule of thumb */
+.stubborn { margin: 10px 0; padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); }
+.stubborn p { margin: 2px 0; }
+.stubborn .cue { font-weight: 700; letter-spacing: 0.04em; white-space: pre-wrap; }
+.rule { margin: 0 0 8px; padding: 6px 10px; border-left: 3px solid var(--accent); color: var(--muted); }

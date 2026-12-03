@@ -247,3 +247,16 @@ Tap the **Update available** banner first.
 - [ ] After that, new words come from several topics in turn, most common first (*być, nie, cześć, co, mieć…*). Words from the same set (numbers, question words, goodbyes) are spread about a day apart.
 - [ ] *Polite phrases*, *At the table* and *Holidays* come in runs of up to five, since they belong to one situation.
 - [ ] A topic page's *Study this topic* still goes through that topic in its own order.
+
+## Addition: help with your recurring mistakes
+
+Tap the **Update available** banner first.
+
+- [ ] A fill-the-gap card accepts the whole sentence if the missing word in it is right (e.g. typing *Widzę psa.* for *Widzę ? .*).
+- [ ] Verbs you've met get a **Present tense of…** card: type the *ja*, *ty* and *oni* forms. Return moves to the next box; each gets ✓ or ✗ with the right form, then the full table.
+- [ ] A card you've got wrong four or more times shows **A tricky one.** with a tip (where there is one) and a start: the first letter of each word, then blanks.
+- [ ] A conversation line you keep getting wrong is built up in pieces again while you relearn it.
+- [ ] The present-tense verb drills show the "-m or -ę" rule of thumb on your first goes.
+- [ ] New grammar after *Accusative*: *People and animals: -a in the accusative* (kota, psa, dziadka; but klucz, ser) and *Formal "you": pan, pani, państwo*.
+- [ ] New pronunciation topic *Spelling words you know: sz, cz, ch, and ó or o* (dictation only).
+- [ ] Until the new audio is made (`node tools/make-audio.js`), these sentences use the phone's own Polish voice.

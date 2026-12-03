@@ -12,7 +12,7 @@ export const KIND_ORDER = ['rec', 'listen', 'stress', 'dict', 'gap', 'prod', 'sa
  * recognition for 5 words, then those 5 words' dictation, gaps, English → Polish and
  * sentence dictation, then their listening and "say it" cards, then the next 5 words.
  */
-export const VOCAB_KIND_ORDER = ['rec', 'dict', 'gap', 'prod', 'sdict', 'listen', 'say'];
+export const VOCAB_KIND_ORDER = ['rec', 'dict', 'gap', 'prod', 'forms', 'sdict', 'listen', 'say'];
 export const VOCAB_BATCH = 5;
 
 /**
@@ -67,6 +67,8 @@ export function cardsForItem(module, topic, item) {
       const kinds = [...(item.cards ?? ['rec'])];
       // Word dictation (hear it, spell it) for every word.
       if (!kinds.includes('dict')) kinds.push('dict');
+      // Verbs with a present-tense table: type the "I", "you" and "they" forms.
+      if (item.forms?.ja && !kinds.includes('forms')) kinds.push('forms');
       const ex = item.examples?.[0];
       // Sentence dictation and whole-sentence production for every item with a listening
       // card (its first example). "Say it" is not for lines the partner says.

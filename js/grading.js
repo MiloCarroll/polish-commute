@@ -234,3 +234,34 @@ export function splitForBuildUp(text) {
   const cut = at >= 0 ? at + 1 : Math.ceil(mid);
   return [words.slice(0, cut).join(' '), words.slice(cut).join(' ')];
 }
+
+/**
+ * For gap cards: if the whole sentence (or more than the gap) was typed, keep just the
+ * part where the gap is, so "jadę do pracy" for "___ do pracy" counts as "jadę".
+ * `before` and `after` are the sentence either side of the gap. Returns the input as it
+ * was when it doesn't contain the surrounding words.
+ */
+export function extractGap(input, before, after) {
+  let s = normalise(input);
+  const b = normalise(before), a = normalise(after);
+  let cut = false;
+  if (b && (s === b || s.startsWith(`${b} `))) { s = s.slice(b.length).trim(); cut = true; }
+  if (a && (s === a || s.endsWith(` ${a}`))) { s = s.slice(0, s.length - a.length).trim(); cut = true; }
+  return cut && s ? s : input;
+}
+
+// ---- Stubborn cards ---------------------------------------------------------
+
+/** Times a card has been answered "Again" (every review minus the successful ones). */
+export function timesWrong(record) {
+  return record ? Math.max(0, (record.reps ?? 0) - (record.successes ?? 0)) : 0;
+}
+export const STUBBORN = 4;
+
+/** A start for a stubborn answer: the first letter of each word, the rest as blanks. */
+export function cueFor(answer) {
+  return answer.split(/\s+/).map((w) => {
+    const letters = [...w.replace(/[.,!?;:…]/g, '')];
+    return letters.length ? `${letters[0]}${' _'.repeat(letters.length - 1)}` : '';
+  }).join('   ');
+}
