@@ -132,14 +132,11 @@ export function itemDetails(item, { showWord = true } = {}) {
 
 const isStubborn = (ctx) => timesWrong(state.records.get(ctx.def.id)) >= STUBBORN;
 
-/** Help shown on a card that keeps going wrong: its tip (if any) and a start. */
+/** Help shown on a card that keeps going wrong: a start (first letters only). */
 function stubbornHelp(ctx, answer) {
-  if (!isStubborn(ctx)) return '';
-  const tip = ctx.item?.tip;
-  if (!tip && !answer) return '';
+  if (!answer || !isStubborn(ctx)) return '';
   return `<div class="stubborn small">
-    ${tip ? `<p><strong>A tricky one.</strong> ${esc(tip)}</p>` : ''}
-    ${answer ? `<p>${tip ? '' : '<strong>A tricky one.</strong> '}A start: <span class="pl cue" lang="pl">${esc(cueFor(answer))}</span></p>` : ''}
+    <p><strong>A tricky one.</strong> A start: <span class="pl cue" lang="pl">${esc(cueFor(answer))}</span></p>
   </div>`;
 }
 

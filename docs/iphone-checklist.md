@@ -254,7 +254,7 @@ Tap the **Update available** banner first.
 
 - [ ] A fill-the-gap card accepts the whole sentence if the missing word in it is right (e.g. typing *Widzę psa.* for *Widzę ? .*).
 - [ ] Verbs you've met get a **Present tense of…** card: type the *ja*, *ty* and *oni* forms. Return moves to the next box; each gets ✓ or ✗ with the right form, then the full table.
-- [ ] A card you've got wrong four or more times shows **A tricky one.** with a tip (where there is one) and a start: the first letter of each word, then blanks.
+- [ ] A card you've got wrong four or more times shows **A tricky one.** and a start: the first letter of each word, then blanks.
 - [ ] A conversation line you keep getting wrong is built up in pieces again while you relearn it.
 - [ ] The present-tense verb drills show the "-m or -ę" rule of thumb on your first goes.
 - [ ] New grammar after *Accusative*: *People and animals: -a in the accusative* (kota, psa, dziadka; but klucz, ser) and *Formal "you": pan, pani, państwo*.

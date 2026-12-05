@@ -1440,8 +1440,7 @@
           "gap": "rozumiem",
           "hint": "rozumieć",
           "alts": [],
-          "reason": "Rozumieć has -em for ja (I): rozumiem.",
-          "tip": "rozumieć is one of the few -em verbs: rozumiem, rozumiesz, like umiem, umiesz."
+          "reason": "Rozumieć has -em for ja (I): rozumiem."
         },
         {
           "id": "g-03-020",
@@ -1451,8 +1450,7 @@
           "gap": "Piszesz",
           "hint": "pisać",
           "alts": [],
-          "reason": "For ty (you), pisać is piszesz.",
-          "tip": "pisać → piszę, piszesz: the s becomes sz in every present form."
+          "reason": "For ty (you), pisać is piszesz."
         },
         {
           "id": "g-03-021",
@@ -1472,8 +1470,7 @@
           "gap": "Jadę",
           "hint": "jechać",
           "alts": [],
-          "reason": "For ja (I), jechać (go by vehicle) is jadę.",
-          "tip": "jechać → jadę, jedziesz: the stem changes. The \"they\" form goes back to the \"I\" stem: jadą."
+          "reason": "For ja (I), jechać (go by vehicle) is jadę."
         },
         {
           "id": "g-03-023",
@@ -1493,8 +1490,7 @@
           "gap": "Pracuję",
           "hint": "pracować",
           "alts": [],
-          "reason": "In pracować, -owa- becomes -uj-: for ja (I) it is pracuję.",
-          "tip": "-ować verbs swap -owa- for -uj-: pracować → pracuję, pracujesz."
+          "reason": "In pracować, -owa- becomes -uj-: for ja (I) it is pracuję."
         },
         {
           "id": "g-03-025",
@@ -1534,8 +1530,7 @@
           "gap": "widzę",
           "hint": "widzieć",
           "alts": [],
-          "reason": "For ja (I), widzieć is widzę.",
-          "tip": "Verbs in -ieć mostly take -ę: widzieć → widzę, słyszeć → słyszę. Only a few take -em, like rozumiem."
+          "reason": "For ja (I), widzieć is widzę."
         },
         {
           "id": "g-03-029",
@@ -1565,8 +1560,7 @@
           "gap": "Uczę",
           "hint": "uczyć się",
           "alts": [],
-          "reason": "For ja (I), uczyć się is uczę się.",
-          "tip": "uczyć się → uczę się: -yć verbs take -ę for \"I\"."
+          "reason": "For ja (I), uczyć się is uczę się."
         },
         {
           "id": "g-03-032",
