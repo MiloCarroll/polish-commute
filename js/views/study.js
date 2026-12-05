@@ -4,7 +4,7 @@ import { state, recordReview, undoLastReview } from '../app.js';
 import { settings, setSetting, newAllowance, addExtraNew, EXTRA_STEP } from '../settings.js';
 import { allDefs, MODULES } from '../content.js';
 import { pickToday } from '../session.js';
-import { pickNext, applyReview, newRemaining, countCards } from '../scheduler.js';
+import { pickNext, applyReview, newRemaining, countCards, SIBLING_GAP } from '../scheduler.js';
 import { render, onAction, esc } from '../ui.js';
 import { exerciseFor } from '../exercises.js';
 import { lessonHtml, lessonHandlers } from '../lesson.js';
@@ -35,11 +35,12 @@ export function studyView(scope, topicId) {
   const back = scope === 'all' || scope === 'today' ? '#/' : topicId ? `#/topic/${scope}/${topicId}` : `#/module/${scope}`;
   const title = scope === 'today' ? "Today's session" : scope === 'all' ? 'Review' : state.content[scope].title;
   const byModule = () => Object.fromEntries(MODULES.map((m) => [m, audible(state.content[m].defs)]));
-  const pick = (newLeft, now, skip) => (scope === 'today'
-    ? pickToday(byModule(), state.records, newLeft, state.todayLogs, now, skip)
-    : pickNext(defs, state.records, newLeft, now, skip));
+  const pick = (newLeft, now, skip, avoid = new Set()) => (scope === 'today'
+    ? pickToday(byModule(), state.records, newLeft, state.todayLogs, now, skip, avoid)
+    : pickNext(defs, state.records, newLeft, now, skip, avoid));
   const route = location.hash;
   let lastId = null;
+  let recentItems = []; // words/lines of the last few cards, kept apart from their other cards
   let timer = null;
   let undo = null; // { handle, def, isNew, topic } for the last answer
   const stillHere = () => location.hash === route;
@@ -51,7 +52,10 @@ export function studyView(scope, topicId) {
     const now = new Date();
     // "Review all due" shows only due cards; new cards come from a module's Continue.
     const newLeft = scope === 'all' ? 0 : newRemaining(newAllowance(now), state.todayLogs, now);
-    let p = pick(newLeft, now, new Set(lastId ? [lastId] : []));
+    const skip = new Set(lastId ? [lastId] : []);
+    // Prefer a card for a different word; fall back to a sibling only if nothing else is there.
+    let p = pick(newLeft, now, skip, new Set(recentItems));
+    if (!p.def && recentItems.length) p = pick(newLeft, now, skip);
     if (!p.def && lastId) p = pick(newLeft, now, new Set());
     if (!p.def) return finished(p.waitUntil);
 
@@ -128,6 +132,7 @@ export function studyView(scope, topicId) {
         const handle = await recordReview(record, log);
         undo = { handle, def, isNew, topic };
         lastId = def.id;
+        recentItems = [...recentItems, def.item].slice(-SIBLING_GAP);
         next();
       },
     });
@@ -145,6 +150,7 @@ export function studyView(scope, topicId) {
     hideAccentBar();
     await undoLastReview(u.handle);
     lastId = null;
+    recentItems = recentItems.slice(0, -1);
     showCard(u.def, u.isNew, u.topic);
   };
   document.addEventListener('click', onUndo, true);

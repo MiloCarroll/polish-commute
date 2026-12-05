@@ -260,3 +260,10 @@ Tap the **Update available** banner first.
 - [ ] New grammar after *Accusative*: *People and animals: -a in the accusative* (kota, psa, dziadka; but klucz, ser) and *Formal "you": pan, pani, państwo*.
 - [ ] New pronunciation topic *Spelling words you know: sz, cz, ch, and ó or o* (dictation only).
 - [ ] Until the new audio is made (`node tools/make-audio.js`), these sentences use the phone's own Polish voice.
+
+## Change: cards for the same word kept apart
+
+Tap the **Update available** banner first.
+
+- [ ] In a session, a word's Polish → English card and its English → Polish card (or dictation, gap and so on) are at least four cards apart, unless nothing else is left to show.
+- [ ] The same goes for practice rounds.

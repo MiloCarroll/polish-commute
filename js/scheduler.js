@@ -171,7 +171,11 @@ export function countCards(defs, records, now = new Date()) {
  *   skip:          Set of ids not to show again right now (e.g. the card just answered)
  * Returns { def, isNew } or { def: null, waitUntil } when only learning cards remain in the future.
  */
-export function pickNext(defs, records, newLeft, now = new Date(), skip = new Set()) {
+/** How many cards apart two cards for the same word or line are kept, when anything else can be shown. */
+export const SIBLING_GAP = 4;
+
+/** avoid: item ids to leave out (cards for words shown in the last few cards). */
+export function pickNext(defs, records, newLeft, now = new Date(), skip = new Set(), avoid = new Set()) {
   const t = now.getTime();
   const endOfDay = nextDayStart(now).getTime();
   let dueNow = null;        // learning/relearning/review card with due <= now (earliest first)
@@ -183,7 +187,7 @@ export function pickNext(defs, records, newLeft, now = new Date(), skip = new Se
   const startedBefore = (id) => { const r = records.get(id); return !!r && (r.first_review == null || r.first_review < today); };
 
   for (const def of defs) {
-    if (skip.has(def.id)) continue;
+    if (skip.has(def.id) || avoid.has(def.item)) continue;
     const rec = records.get(def.id);
     if (!rec) {
       if (!firstNew && isUnlocked(def, records, now)) firstNew = def;

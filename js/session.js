@@ -37,9 +37,9 @@ export function newTodayByModule(todayLogs, now = new Date()) {
  *    spread across all three and no module is neglected.
  * Returns the same shape as pickNext.
  */
-export function pickToday(defsByModule, records, newLeft, todayLogs, now = new Date(), skip = new Set()) {
+export function pickToday(defsByModule, records, newLeft, todayLogs, now = new Date(), skip = new Set(), avoid = new Set()) {
   const all = MODULE_ORDER.flatMap((m) => defsByModule[m] ?? []);
-  const due = pickNext(all, records, 0, now, skip);
+  const due = pickNext(all, records, 0, now, skip, avoid);
   // pickNext may offer a learning card a little early when nothing is strictly due;
   // in today's session new cards come first, and such cards only fill the gaps.
   const early = due.def && records.get(due.def.id).due > now.getTime() && records.get(due.def.id).state !== State.Review;
@@ -49,7 +49,7 @@ export function pickToday(defsByModule, records, newLeft, todayLogs, now = new D
     const load = (m) => counts[m] / (MODULE_WEIGHT[m] ?? 1);
     const order = MODULE_ORDER.slice().sort((a, b) => load(a) - load(b) || MODULE_ORDER.indexOf(a) - MODULE_ORDER.indexOf(b));
     for (const m of order) {
-      const p = pickNext(defsByModule[m] ?? [], records, newLeft, now, skip);
+      const p = pickNext(defsByModule[m] ?? [], records, newLeft, now, skip, avoid);
       if (p.def && p.isNew) return p;
     }
   }

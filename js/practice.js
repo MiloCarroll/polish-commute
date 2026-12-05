@@ -1,3 +1,4 @@
+import { SIBLING_GAP } from './scheduler.js';
 // Practice mode: extra rounds on cards already studied, marked as usual but never
 // rescheduled (reviewing early through FSRS would push cards too far out). Pure, unit-tested.
 
@@ -40,5 +41,21 @@ export function pickRound(defs, records, { size = 20, now = Date.now(), rand = M
     const j = Math.floor(rand() * (i + 1));
     [round[i], round[j]] = [round[j], round[i]];
   }
-  return round;
+  return spreadOut(round);
+}
+
+/**
+ * Reorder so cards for the same word or line are at least SIBLING_GAP apart where possible:
+ * each slot takes the first remaining card whose word wasn't in the last few.
+ */
+export function spreadOut(list, gap = SIBLING_GAP) {
+  const rest = list.slice();
+  const out = [];
+  while (rest.length) {
+    const recent = new Set(out.slice(-gap).map((d) => d.item));
+    let i = rest.findIndex((d) => !recent.has(d.item));
+    if (i < 0) i = 0;
+    out.push(rest.splice(i, 1)[0]);
+  }
+  return out;
 }

@@ -3,7 +3,7 @@
 // A new version installs in the background and waits; the app shows an "Update available"
 // banner, and tapping it sends SKIP_WAITING.
 
-const VERSION = 'd959940ae569';
+const VERSION = '61f8758e419f';
 const ASSETS = [
   './',
   'content/audio/manifest.json',

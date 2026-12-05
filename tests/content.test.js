@@ -141,7 +141,7 @@ test('verbs with forms get a forms card after recognition; others do not', () =>
   assert.deepEqual([forms[0].requires].flat(), ['v-0101-rec']);
 });
 
-test('real content: new drills exist and stubborn tips are attached', async () => {
+test('real content: new drills exist and the verb note is there', async () => {
   const { readFileSync } = await import('node:fs');
   const g = JSON.parse(readFileSync(new URL('../content/grammar.json', import.meta.url)));
   const ids = g.topics.map((t) => t.id);
@@ -149,4 +149,25 @@ test('real content: new drills exist and stubborn tips are attached', async () =
   assert.ok(g.topics.find((t) => t.id === 'g-03').drillNote);
   const p = JSON.parse(readFileSync(new URL('../content/pronunciation.json', import.meta.url)));
   assert.ok(p.topics.find((t) => t.id === 'pr-13').items.every((i) => i.cards.join() === 'dict'));
+});
+
+test('cards for the same word are kept apart when something else can be shown', async () => {
+  const { pickNext, applyReview, Rating } = await import('../js/scheduler.js');
+  const { spreadOut } = await import('../js/practice.js');
+  const now = new Date(2026, 11, 5, 10);
+  const defs = [
+    { id: 'a-rec', item: 'a', module: 'vocabulary', kind: 'rec' },
+    { id: 'a-prod', item: 'a', module: 'vocabulary', kind: 'prod', requires: 'a-rec' },
+    { id: 'b-rec', item: 'b', module: 'vocabulary', kind: 'rec' },
+  ];
+  const records = new Map([['a-rec', applyReview(defs[0], undefined, Rating.Good, now).record]]);
+  // Without avoidance a-prod would come next; with 'a' just shown, another word comes first.
+  assert.equal(pickNext(defs, records, 5, now).def.id, 'a-prod');
+  assert.equal(pickNext(defs, records, 5, now, new Set(), new Set(['a'])).def.id, 'b-rec');
+  // Nothing else to show: the caller falls back to the sibling.
+  assert.equal(pickNext(defs.slice(0, 2), records, 5, now, new Set(), new Set(['a'])).def, null);
+
+  const round = spreadOut(['a', 'a', 'b', 'c', 'd', 'e', 'f'].map((item, i) => ({ id: `${item}${i}`, item })));
+  const pos = round.map((d) => d.item);
+  assert.ok(pos.lastIndexOf('a') - pos.indexOf('a') > 4, pos.join());
 });
