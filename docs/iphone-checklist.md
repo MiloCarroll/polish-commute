@@ -267,3 +267,12 @@ Tap the **Update available** banner first.
 
 - [ ] In a session, a word's Polish → English card and its English → Polish card (or dictation, gap and so on) are at least four cards apart, unless nothing else is left to show.
 - [ ] The same goes for practice rounds.
+
+## Addition: Visiting her family
+
+Tap the **Update available** banner first.
+
+- [ ] Vocabulary has a new topic, *Visiting her family*, with 33 phrases. Its page opens with a short lesson on pan/pani versus ty and a "Nice to see you again" table.
+- [ ] Today's session starts these before any other new words (after your own phrases).
+- [ ] Lines the family will say to you (*Jak się spało?*, *Czuj się jak u siebie*) are marked "(said to you)" and have no "say it" card.
+- [ ] Until the new audio is made (`node tools/make-audio.js`), these sentences use the phone's own Polish voice.

@@ -29,13 +29,20 @@ export const VOCAB_SPACING = 8;
  * out. A keep-together topic, once started, carries on for a batch of words. If no word
  * fits the spacing, the topic that has waited longest goes next.
  */
+/** Example speakers other than the learner: no "say it" card for their lines. */
+export const OTHERS_SAY = ['partner', 'family'];
+
+/**
+ * Own phrases come first, then any topic marked `first` (e.g. a phrase pack for a coming
+ * trip) in its own order, then everything else by frequency.
+ */
 export function vocabularyOrder(topics) {
   const pending = topics.flatMap((t, ti) => t.items.map((it, i) => ({
-    it, t, key: [it.own ? -1 : (it.rank ?? 1e9), ti, i],
+    it, t, key: [it.own ? -2 : t.first ? -1 : (it.rank ?? 1e9), ti, i],
   })));
   pending.sort((a, b) => a.key[0] - b.key[0] || a.key[1] - b.key[1] || a.key[2] - b.key[2]);
   const topicOf = new Map(pending.map((p) => [p.it, p.t]));
-  const gap = (t) => (t.keepTogether || t.items[0]?.own ? 0 : t.spacing ?? VOCAB_SPACING);
+  const gap = (t) => (t.keepTogether || t.first || t.items[0]?.own ? 0 : t.spacing ?? VOCAB_SPACING);
   const last = new Map(); // topic id → position of its latest word
   const out = [];
   let run = 0; // words in a row from the current keep-together topic
@@ -73,7 +80,7 @@ export function cardsForItem(module, topic, item) {
       // Sentence dictation and whole-sentence production for every item with a listening
       // card (its first example). "Say it" is not for lines the partner says.
       if (kinds.includes('listen') && ex) kinds.push('sdict');
-      if (kinds.includes('listen') && ex && ex.speaker !== 'partner') kinds.push('say');
+      if (kinds.includes('listen') && ex && !OTHERS_SAY.includes(ex.speaker)) kinds.push('say');
       return kinds.map((kind) => ({
         id: `${item.id}-${kind}`, module, topic: topic.id, item: item.id, kind,
         ...(kind === 'rec' ? {} : { requires: rec }),

@@ -171,3 +171,20 @@ test('cards for the same word are kept apart when something else can be shown', 
   const pos = round.map((d) => d.item);
   assert.ok(pos.lastIndexOf('a') - pos.indexOf('a') > 4, pos.join());
 });
+
+test('a topic marked first comes right after own phrases, in its own order; family lines get no "say" card', async () => {
+  const { vocabularyOrder } = await import('../js/content.js');
+  const mk = (id, rank, extra = {}) => ({ id, pl: id, en: id, rank, cards: ['rec'], examples: [], ...extra });
+  const common = { id: 'v-a', title: 'A', items: [mk('a1', 1), mk('a2', 2)] };
+  const trip = { id: 'v-trip', title: 'Trip', first: true, items: [mk('t1', 900), mk('t2', 800), mk('t3', 700)] };
+  const own = { id: 'v-mine', title: 'Mine', items: [mk('u1', 5, { own: true })] };
+  assert.deepEqual(vocabularyOrder([common, trip, own]).map((i) => i.id), ['u1', 't1', 't2', 't3', 'a1', 'a2']);
+
+  const mod = buildModule({ module: 'vocabulary', title: 'V', topics: [{ id: 'v-trip', title: 'T', first: true, items: [
+    mk('v-1', 1, { cards: ['rec', 'listen'], examples: [{ speaker: 'family', pl: 'Jak się spało?', en: 'How did you sleep?' }] }),
+    mk('v-2', 2, { cards: ['rec', 'listen'], examples: [{ speaker: 'learner', pl: 'Spałem dobrze.', en: 'I slept well.' }] }),
+  ] }] });
+  const kinds = (id) => mod.defs.filter((d) => d.item === id).map((d) => d.kind).sort();
+  assert.ok(!kinds('v-1').includes('say'));
+  assert.ok(kinds('v-2').includes('say'));
+});

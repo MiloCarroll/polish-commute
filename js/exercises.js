@@ -64,6 +64,13 @@ const genders = () => ({ learnerGender: settings().learnerGender, partnerGender:
  * Gender of whoever says a gender-dependent sentence (for choosing a matching recorded
  * voice): the learner's or the partner's. Null for sentences that don't depend on gender.
  */
+/** Note on a sentence someone else says. */
+function saidBy(ex) {
+  if (ex?.speaker === 'partner') return ' <span class="small">(your partner says)</span>';
+  if (ex?.speaker === 'family') return ' <span class="small">(said to you)</span>';
+  return '';
+}
+
 function speakerGender(original) {
   if (!original?.v) return null;
   const g = genders();
@@ -103,7 +110,7 @@ function exampleHtml(ex, highlight, gender = null) {
   }
   return `<div class="example">
     <button class="icon-btn small" data-action="say" data-text="${esc(ex.pl)}" ${gender ? `data-gender="${gender}"` : ''} aria-label="Play example">${speakerIcon}</button>
-    <div><p class="pl" lang="pl">${pl}</p><p class="muted">${esc(ex.en)}${ex.speaker === 'partner' ? ' <span class="small">(your partner says)</span>' : ''}</p></div>
+    <div><p class="pl" lang="pl">${pl}</p><p class="muted">${esc(ex.en)}${saidBy(ex)}</p></div>
   </div>`;
 }
 
@@ -274,7 +281,7 @@ function gap(ctx) {
     body: `
       <p class="question">Fill the gap${hint}</p>
       <p class="sentence pl" lang="pl">${esc(parts.before)}<span class="blank">&nbsp;?&nbsp;</span>${esc(parts.after)}</p>
-      <p class="muted">${esc(ex.en)}${ex.speaker === 'partner' ? ' <span class="small">(your partner says)</span>' : ''}</p>`,
+      <p class="muted">${esc(ex.en)}${saidBy(ex)}</p>`,
     answers: [ex.gap, ...(ex.gapAlts ?? [])],
     gapParts: parts,
     speak: () => tts.speak(ex.pl, { gender: exG }),
@@ -406,7 +413,7 @@ function sdict(ctx) {
       <p class="muted small">Every word counts, including where each one starts and ends. Punctuation and capitals don't.</p>`,
     answer: ex.pl, voice, autoplay: true,
     afterHtml: `
-      <p class="muted">${esc(ex.en)}${ex.speaker === 'partner' ? ' <span class="small">(your partner says)</span>' : ''}</p>
+      <p class="muted">${esc(ex.en)}${saidBy(ex)}</p>
       <details class="more"><summary>About ${esc(item.pl)}</summary>${itemDetails(item)}</details>`,
     handlers: {
       play: () => tts.speak(ex.pl, voice),
@@ -820,7 +827,7 @@ function drillPrompt(d, ctx, gender = null) {
     html: `${note}
       <p class="question">${esc(d.prompt ?? (d.type === 'choose' ? 'Choose the right form' : 'Fill the gap'))}</p>
       <p class="sentence pl" lang="pl">${esc(parts.before)}<span class="blank">&nbsp;?&nbsp;</span>${esc(parts.after)}${d.hint ? ` <span class="hint-word">(${esc(d.hint)})</span>` : ''}</p>
-      <p class="muted">${esc(d.en)}${d.speaker === 'partner' ? ' <span class="small">(your partner says)</span>' : ''}</p>`,
+      <p class="muted">${esc(d.en)}${saidBy(d)}</p>`,
     full: `<p class="sentence pl" lang="pl">${esc(parts.before)}<strong>${esc(d.gap)}</strong>${esc(parts.after)}
       <button class="icon-btn small inline" data-action="say" data-text="${esc(d.pl)}" ${gender ? `data-gender="${gender}"` : ''} aria-label="Play sentence">${speakerIcon}</button></p>`,
     why: (correct) => (correct ? '' : `<p class="reason">${esc(d.reason ?? '')}</p><p class="small">${lessonLink(ctx)}</p>`),

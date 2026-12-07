@@ -144,13 +144,14 @@ function validateExample(ex, w, err, checkPolish) {
     }
   };
   if (ex?.v) {
-    if (ex.speaker !== undefined && !['learner', 'partner'].includes(ex.speaker)) err(w, 'speaker must be learner or partner');
+    if (ex.speaker === 'family') err(w, 'lines the family says have no gender variants');
     for (const k of VARIANT_KEYS) check(ex.v[k], `${w}/${k}`);
     const extra = Object.keys(ex.v).filter((k) => !VARIANT_KEYS.includes(k));
     if (extra.length) err(w, `unknown variant keys ${extra.join(', ')}`);
     const gaps = VARIANT_KEYS.map((k) => ex.v[k]?.gap !== undefined);
     if (gaps.some(Boolean) && !gaps.every(Boolean)) err(w, 'either every variant has a gap or none does');
   } else check(ex, w);
+  if (ex?.speaker !== undefined && !['learner', 'partner', 'family'].includes(ex.speaker)) err(w, 'speaker must be learner, partner or family');
 }
 
 function validateVocabItem(it, w, topic, err, checkPolish) {
