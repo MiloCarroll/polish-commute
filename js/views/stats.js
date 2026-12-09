@@ -3,7 +3,7 @@
 import { state } from '../app.js';
 import * as db from '../db.js';
 import { MODULES } from '../content.js';
-import { daysStudied, cardsLearned, dueByDay, accuracyByModule, forecast, forecastAverage, passRates, secondsPerCard } from '../stats.js';
+import { daysStudied, cardsLearned, dueByDay, accuracyByModule, forecast, forecastAverage, passRates, secondsPerCard, cleanDurations, hoursStudied } from '../stats.js';
 import { dayKey } from '../day.js';
 import { settings } from '../settings.js';
 import { render, esc } from '../ui.js';
@@ -11,10 +11,11 @@ import { render, esc } from '../ui.js';
 /** Minutes a day you've actually studied, averaged over your last 7 study days. */
 function recentMinutes(reviews) {
   const byDay = new Map();
-  for (const r of reviews) {
+  const ms = cleanDurations(reviews);
+  reviews.forEach((r, i) => {
     const k = dayKey(new Date(r.review));
-    byDay.set(k, (byDay.get(k) ?? 0) + Math.min(r.duration ?? 0, 120000));
-  }
+    byDay.set(k, (byDay.get(k) ?? 0) + ms[i]);
+  });
   const last = [...byDay.keys()].sort().slice(-7);
   if (!last.length) return null;
   return Math.round(last.reduce((n, k) => n + byDay.get(k), 0) / last.length / 60000);
@@ -80,6 +81,8 @@ export async function statsView() {
   const due7 = days.reduce((n, d) => n + d.count, 0);
   const acc = accuracyByModule(reviews, MODULES);
 
+  const hours = hoursStudied(reviews);
+  const fmtH = (h) => (h < 10 ? h.toFixed(1) : String(Math.round(h)));
   const tile = (n, label) => `<div class="stat"><span class="stat-n">${n}</span><span class="stat-l">${label(n)}</span></div>`;
   const accRows = MODULES.map((m) => {
     const a = acc[m];
@@ -97,6 +100,8 @@ export async function statsView() {
         ${tile(cardsLearned(records), (n) => (n === 1 ? 'card learned' : 'cards learned'))}
         ${tile(due7, () => 'due in the next 7 days')}
         ${tile(reviews.length, (n) => (n === 1 ? 'review in total' : 'reviews in total'))}
+        ${tile(fmtH(hours.total), (n) => (n === '1.0' ? 'hour studied' : 'hours studied'))}
+        ${tile(fmtH(hours.week), () => 'hours in the last 7 days')}
       </div>
       <section class="card">
         <h2>Due over the next 7 days</h2>
@@ -111,7 +116,7 @@ export async function statsView() {
         <p class="muted small">Share of reviews you didn't mark "Again" (or got right).</p>
         <table class="acc">${accRows}</table>
       </section>
-      <p class="muted small">"Cards learned" counts cards with at least one successful review.</p>`,
+      <p class="muted small">"Cards learned" counts cards with at least one successful review. Hours studied add up the time on each card; a card left on screen far longer than usual (phone put down) counts as the usual time for that kind of card.</p>`,
   });
   // The simulation takes a moment on a phone: let the page paint first.
   setTimeout(() => {

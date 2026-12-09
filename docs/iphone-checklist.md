@@ -276,3 +276,10 @@ Tap the **Update available** banner first.
 - [ ] Today's session starts these before any other new words (after your own phrases).
 - [ ] Lines the family will say to you (*Jak się spało?*, *Czuj się jak u siebie*) are marked "(said to you)" and have no "say it" card.
 - [ ] Until the new audio is made (`node tools/make-audio.js`), these sentences use the phone's own Polish voice.
+
+## Addition: hours studied
+
+Tap the **Update available** banner first.
+
+- [ ] Stats shows two new tiles: **hours studied** in total and **hours in the last 7 days**.
+- [ ] A card left on screen far longer than usual (phone put down) counts as the usual time for that kind of card, so the hours, the forecast's time per day and "your recent minutes a day" aren't inflated.

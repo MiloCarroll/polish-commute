@@ -77,9 +77,59 @@ export function passRates(reviews) {
   };
 }
 
-/** Average seconds per card over recent answers (pauses over 2 minutes count as 2 minutes). */
+// ---- Time spent ---------------------------------------------------------------
+
+/**
+ * Card type of a review, for its usual answer time: module, kind (from the end of the card
+ * id) and whether it was the card's first showing (new cards take longer).
+ */
+function timeKind(r) {
+  const kind = /-(rec|prod|gap|dict|sdict|listen|say|forms|contrast)$/.exec(r.cardId ?? '')?.[1] ?? 'drill';
+  return `${r.module ?? ''}/${kind}/${r.state === 0 ? 'new' : 'review'}`;
+}
+const median = (xs) => {
+  const s = xs.slice().sort((a, b) => a - b);
+  return s.length ? s[Math.floor((s.length - 1) / 2)] : 0;
+};
+export const OUTLIER_FACTOR = 5;
+export const OUTLIER_MIN_MS = 60000;
+
+/**
+ * Time actually spent on each answer, in ms (same order as `reviews`). An answer that took
+ * more than five times the usual time for its card type (and over a minute) is taken as the
+ * phone put down, and counted at the usual time for that type instead.
+ */
+export function cleanDurations(reviews) {
+  const byKind = new Map();
+  const all = [];
+  for (const r of reviews) {
+    if (!(r.duration > 0)) continue;
+    const k = timeKind(r);
+    if (!byKind.has(k)) byKind.set(k, []);
+    byKind.get(k).push(r.duration);
+    all.push(r.duration);
+  }
+  const overall = median(all) || 15000;
+  const usual = new Map([...byKind].map(([k, d]) => [k, d.length >= 10 ? median(d) : overall]));
+  return reviews.map((r) => {
+    if (!(r.duration > 0)) return 0;
+    const m = usual.get(timeKind(r));
+    return r.duration > Math.max(OUTLIER_FACTOR * m, OUTLIER_MIN_MS) ? m : r.duration;
+  });
+}
+
+/** Hours studied in total and over the last 7 days (outliers counted at the usual time). */
+export function hoursStudied(reviews, now = Date.now()) {
+  const ms = cleanDurations(reviews);
+  const weekAgo = now - 7 * 864e5;
+  let total = 0, week = 0;
+  reviews.forEach((r, i) => { total += ms[i]; if (r.review >= weekAgo) week += ms[i]; });
+  return { total: total / 3600000, week: week / 3600000 };
+}
+
+/** Average seconds per card over recent answers (pauses counted at the usual time, see cleanDurations). */
 export function secondsPerCard(reviews) {
-  const d = reviews.slice(-500).map((r) => r.duration).filter((x) => x > 0).map((x) => Math.min(x, 120000));
+  const d = cleanDurations(reviews).slice(-500).filter((x) => x > 0);
   return d.length >= 20 ? Math.round(d.reduce((a, b) => a + b, 0) / d.length / 1000) : 25;
 }
 
