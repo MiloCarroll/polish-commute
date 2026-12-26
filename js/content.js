@@ -132,6 +132,9 @@ export function buildModule(json) {
       const rank = (d) => KIND_ORDER.indexOf(d.kind);
       topic.cards.sort((a, b) => rank(a) - rank(b)); // stable: item order kept within a kind
     }
+    // A topic marked `later` isn't urgent: its reviews wait until the other due cards are
+    // done, and its started words don't jump ahead of other new cards (see pickNext).
+    if (topic.later) for (const d of topic.cards) d.later = true;
     defs.push(...topic.cards);
   }
   // Vocabulary as a whole (Today's session, a module's Continue) follows the interleaved

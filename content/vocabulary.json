@@ -3,829 +3,6 @@
   "title": "Vocabulary",
   "topics": [
     {
-      "id": "v-visit",
-      "title": "Visiting her family",
-      "first": true,
-      "items": [
-        {
-          "id": "v-1901",
-          "pl": "miło pana znowu widzieć",
-          "en": "nice to see you again (to her dad)",
-          "pos": "phrase",
-          "rank": 501,
-          "register": "formal",
-          "alts": [],
-          "prodHint": "to her dad, formal",
-          "note": "Pana: the polite \"you\" for a man, as the object. To her mum or grandma: panią.",
-          "cards": [
-            "rec",
-            "prod",
-            "listen"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "Dzień dobry! Miło pana znowu widzieć.",
-              "en": "Hello! Nice to see you again. (to her dad)"
-            }
-          ]
-        },
-        {
-          "id": "v-1902",
-          "pl": "miło panią znowu widzieć",
-          "en": "nice to see you again (to her mum or grandma)",
-          "pos": "phrase",
-          "rank": 502,
-          "register": "formal",
-          "alts": [],
-          "prodHint": "to her mum or grandma, formal",
-          "note": "Panią: the polite \"you\" for a woman, as the object. To her dad: pana.",
-          "cards": [
-            "rec",
-            "prod",
-            "listen"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "Dzień dobry! Miło panią znowu widzieć.",
-              "en": "Hello! Nice to see you again. (to her mum)"
-            }
-          ]
-        },
-        {
-          "id": "v-1903",
-          "pl": "miło cię znowu widzieć",
-          "en": "nice to see you again (to her cousin)",
-          "pos": "phrase",
-          "rank": 503,
-          "register": null,
-          "alts": [],
-          "prodHint": "to her cousin, informal",
-          "note": "Cię: informal \"you\". To him and his girlfriend together: miło was znowu widzieć.",
-          "cards": [
-            "rec",
-            "prod",
-            "listen"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "Cześć! Miło cię znowu widzieć.",
-              "en": "Hi! Nice to see you again. (to her cousin)"
-            }
-          ]
-        },
-        {
-          "id": "v-1904",
-          "pl": "dawno się nie widzieliśmy",
-          "en": "long time no see",
-          "pos": "phrase",
-          "rank": 504,
-          "register": null,
-          "alts": [],
-          "prodHint": null,
-          "note": "Literally \"we haven't seen each other for a long time\".",
-          "cards": [
-            "rec",
-            "prod",
-            "listen"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "Dawno się nie widzieliśmy! Co słychać?",
-              "en": "Long time no see! How's it going?"
-            }
-          ]
-        },
-        {
-          "id": "v-1905",
-          "pl": "tęskniłem za wami",
-          "en": "I missed you all",
-          "pos": "phrase",
-          "rank": 505,
-          "register": null,
-          "alts": [
-            "tęskniłam za wami"
-          ],
-          "prodHint": null,
-          "note": "A woman says tęskniłam. To your partner alone: tęskniłem za tobą.",
-          "cards": [
-            "rec",
-            "prod",
-            "listen"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "v": {
-                "mf": {
-                  "pl": "Tęskniłem za wami!",
-                  "en": "I missed you all!"
-                },
-                "mm": {
-                  "pl": "Tęskniłem za wami!",
-                  "en": "I missed you all!"
-                },
-                "ff": {
-                  "pl": "Tęskniłam za wami!",
-                  "en": "I missed you all!"
-                },
-                "fm": {
-                  "pl": "Tęskniłam za wami!",
-                  "en": "I missed you all!"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "v-1906",
-          "pl": "cieszę się, że tu jestem",
-          "en": "I'm glad to be here",
-          "pos": "phrase",
-          "rank": 506,
-          "register": null,
-          "alts": [],
-          "prodHint": null,
-          "note": null,
-          "cards": [
-            "rec",
-            "prod",
-            "listen"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "Bardzo się cieszę, że tu jestem.",
-              "en": "I'm really glad to be here."
-            }
-          ]
-        },
-        {
-          "id": "v-1907",
-          "pl": "dziękuję za zaproszenie",
-          "en": "thank you for inviting me",
-          "pos": "phrase",
-          "rank": 507,
-          "register": null,
-          "alts": [],
-          "prodHint": null,
-          "note": "To both her parents at once: dziękuję państwu za zaproszenie.",
-          "cards": [
-            "rec",
-            "prod"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "Dziękuję bardzo za zaproszenie.",
-              "en": "Thank you very much for inviting me."
-            }
-          ]
-        },
-        {
-          "id": "v-1908",
-          "pl": "mam dla pani mały prezent",
-          "en": "I have a little present for you (to her mum)",
-          "pos": "phrase",
-          "rank": 508,
-          "register": "formal",
-          "alts": [
-            "mam dla pana mały prezent"
-          ],
-          "prodHint": "to her mum, formal",
-          "note": "To her dad: dla pana. Dla takes the genitive.",
-          "cards": [
-            "rec",
-            "prod",
-            "listen"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "Mam dla pani mały prezent.",
-              "en": "I have a little present for you. (to her mum)"
-            }
-          ]
-        },
-        {
-          "id": "v-1909",
-          "pl": "to tylko drobiazg",
-          "en": "it's just a little something",
-          "pos": "phrase",
-          "rank": 509,
-          "register": null,
-          "alts": [],
-          "prodHint": null,
-          "note": null,
-          "cards": [
-            "rec",
-            "prod"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "Proszę, to tylko drobiazg.",
-              "en": "Here you are, it's just a little something."
-            }
-          ]
-        },
-        {
-          "id": "v-1910",
-          "pl": "nie trzeba było!",
-          "en": "you shouldn't have!",
-          "pos": "phrase",
-          "rank": 510,
-          "register": null,
-          "alts": [],
-          "prodHint": null,
-          "note": "What people say when you hand over a present.",
-          "cards": [
-            "rec",
-            "listen"
-          ],
-          "examples": [
-            {
-              "speaker": "family",
-              "pl": "Dziękuję, ale nie trzeba było!",
-              "en": "Thank you, but you shouldn't have!"
-            }
-          ]
-        },
-        {
-          "id": "v-1911",
-          "pl": "jak minęła podróż?",
-          "en": "how was the journey?",
-          "pos": "phrase",
-          "rank": 511,
-          "register": null,
-          "alts": [],
-          "prodHint": null,
-          "note": null,
-          "cards": [
-            "rec",
-            "listen"
-          ],
-          "examples": [
-            {
-              "speaker": "family",
-              "pl": "Jak minęła podróż? Wszystko w porządku?",
-              "en": "How was the journey? Everything OK?"
-            }
-          ]
-        },
-        {
-          "id": "v-1912",
-          "pl": "podróż minęła dobrze",
-          "en": "the journey was fine",
-          "pos": "phrase",
-          "rank": 512,
-          "register": null,
-          "alts": [],
-          "prodHint": null,
-          "note": null,
-          "cards": [
-            "rec",
-            "prod"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "Dziękuję, podróż minęła dobrze.",
-              "en": "Thanks, the journey was fine."
-            }
-          ]
-        },
-        {
-          "id": "v-1913",
-          "pl": "co u pana słychać?",
-          "en": "how are things with you? (to her dad)",
-          "pos": "phrase",
-          "rank": 513,
-          "register": "formal",
-          "alts": [
-            "co u pani słychać?"
-          ],
-          "prodHint": "to her dad, formal",
-          "note": "To her mum or grandma: co u pani słychać?",
-          "cards": [
-            "rec",
-            "prod",
-            "listen"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "A co u pana słychać?",
-              "en": "And how are things with you? (to her dad)"
-            }
-          ]
-        },
-        {
-          "id": "v-1914",
-          "pl": "co u was słychać?",
-          "en": "how are things with you two?",
-          "pos": "phrase",
-          "rank": 514,
-          "register": null,
-          "alts": [],
-          "prodHint": "to two or more people, informal",
-          "note": "U was: \"at yours\" (you plural). To one friend: co u ciebie słychać?",
-          "cards": [
-            "rec",
-            "prod",
-            "listen"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "Cześć! Co u was słychać?",
-              "en": "Hi! How are things with you two?"
-            }
-          ]
-        },
-        {
-          "id": "v-1915",
-          "pl": "czuj się jak u siebie",
-          "en": "make yourself at home",
-          "pos": "phrase",
-          "rank": 515,
-          "register": null,
-          "alts": [],
-          "prodHint": null,
-          "note": "Literally \"feel as if at your own place\". Answer: dziękuję!",
-          "cards": [
-            "rec",
-            "listen"
-          ],
-          "examples": [
-            {
-              "speaker": "family",
-              "pl": "Wejdź, czuj się jak u siebie.",
-              "en": "Come in, make yourself at home."
-            }
-          ]
-        },
-        {
-          "id": "v-1916",
-          "pl": "gdzie mogę położyć rzeczy?",
-          "en": "where can I put my things?",
-          "pos": "phrase",
-          "rank": 516,
-          "register": null,
-          "alts": [],
-          "prodHint": null,
-          "note": null,
-          "cards": [
-            "rec",
-            "prod",
-            "listen"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "Przepraszam, gdzie mogę położyć rzeczy?",
-              "en": "Excuse me, where can I put my things?"
-            }
-          ]
-        },
-        {
-          "id": "v-1917",
-          "pl": "czy mogę wziąć prysznic?",
-          "en": "can I have a shower?",
-          "pos": "phrase",
-          "rank": 517,
-          "register": null,
-          "alts": [],
-          "prodHint": null,
-          "note": null,
-          "cards": [
-            "rec",
-            "prod"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "Czy mogę wziąć prysznic przed kolacją?",
-              "en": "Can I have a shower before dinner?"
-            }
-          ]
-        },
-        {
-          "id": "v-1918",
-          "pl": "jak się spało?",
-          "en": "how did you sleep?",
-          "pos": "phrase",
-          "rank": 518,
-          "register": null,
-          "alts": [],
-          "prodHint": null,
-          "note": null,
-          "cards": [
-            "rec",
-            "listen"
-          ],
-          "examples": [
-            {
-              "speaker": "family",
-              "pl": "Dzień dobry! Jak się spało?",
-              "en": "Good morning! How did you sleep?"
-            }
-          ]
-        },
-        {
-          "id": "v-1919",
-          "pl": "spałem bardzo dobrze",
-          "en": "I slept very well",
-          "pos": "phrase",
-          "rank": 519,
-          "register": null,
-          "alts": [
-            "spałam bardzo dobrze"
-          ],
-          "prodHint": null,
-          "note": "A woman says spałam.",
-          "cards": [
-            "rec",
-            "prod",
-            "listen"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "v": {
-                "mf": {
-                  "pl": "Dziękuję, spałem bardzo dobrze.",
-                  "en": "Thanks, I slept very well."
-                },
-                "mm": {
-                  "pl": "Dziękuję, spałem bardzo dobrze.",
-                  "en": "Thanks, I slept very well."
-                },
-                "ff": {
-                  "pl": "Dziękuję, spałam bardzo dobrze.",
-                  "en": "Thanks, I slept very well."
-                },
-                "fm": {
-                  "pl": "Dziękuję, spałam bardzo dobrze.",
-                  "en": "Thanks, I slept very well."
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "v-1920",
-          "pl": "czy mogę zrobić sobie herbatę?",
-          "en": "can I make myself a cup of tea?",
-          "pos": "phrase",
-          "rank": 520,
-          "register": null,
-          "alts": [],
-          "prodHint": null,
-          "note": null,
-          "cards": [
-            "rec",
-            "prod"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "Przepraszam, czy mogę zrobić sobie herbatę?",
-              "en": "Sorry, can I make myself a cup of tea?"
-            }
-          ]
-        },
-        {
-          "id": "v-1921",
-          "pl": "pozmywam",
-          "en": "I'll do the washing up",
-          "pos": "phrase",
-          "rank": 521,
-          "register": null,
-          "alts": [],
-          "prodHint": null,
-          "note": "From pozmywać, the \"get it done\" partner of zmywać. Also useful: pomogę (I'll help).",
-          "cards": [
-            "rec",
-            "prod"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "Proszę usiąść, ja pozmywam.",
-              "en": "Please sit down, I'll do the washing up."
-            }
-          ]
-        },
-        {
-          "id": "v-1922",
-          "pl": "zjesz jeszcze trochę?",
-          "en": "will you have a bit more?",
-          "pos": "phrase",
-          "rank": 522,
-          "register": null,
-          "alts": [],
-          "prodHint": null,
-          "note": "Answer: poproszę! or dziękuję, już nie mogę.",
-          "cards": [
-            "rec",
-            "listen"
-          ],
-          "examples": [
-            {
-              "speaker": "family",
-              "pl": "Zjesz jeszcze trochę pierogów?",
-              "en": "Will you have some more pierogi?"
-            }
-          ]
-        },
-        {
-          "id": "v-1923",
-          "pl": "poproszę dokładkę",
-          "en": "could I have seconds, please?",
-          "pos": "phrase",
-          "rank": 523,
-          "register": null,
-          "alts": [],
-          "prodHint": null,
-          "note": null,
-          "cards": [
-            "rec",
-            "prod",
-            "listen"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "To było pyszne! Poproszę dokładkę.",
-              "en": "That was delicious! Could I have seconds, please?"
-            }
-          ]
-        },
-        {
-          "id": "v-1924",
-          "pl": "ma pani piękne mieszkanie",
-          "en": "you have a lovely flat (to her mum)",
-          "pos": "phrase",
-          "rank": 524,
-          "register": "formal",
-          "alts": [
-            "ma pan piękne mieszkanie"
-          ],
-          "prodHint": "to her mum, formal",
-          "note": "To her dad: ma pan. For a house: ma pani piękny dom.",
-          "cards": [
-            "rec",
-            "prod"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "Jak tu ładnie! Ma pani piękne mieszkanie.",
-              "en": "It's so nice here! You have a lovely flat."
-            }
-          ]
-        },
-        {
-          "id": "v-1925",
-          "pl": "jak to się mówi po polsku?",
-          "en": "how do you say that in Polish?",
-          "pos": "phrase",
-          "rank": 525,
-          "register": null,
-          "alts": [],
-          "prodHint": null,
-          "note": null,
-          "cards": [
-            "rec",
-            "prod",
-            "listen"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "Przepraszam, jak to się mówi po polsku?",
-              "en": "Sorry, how do you say that in Polish?"
-            }
-          ]
-        },
-        {
-          "id": "v-1926",
-          "pl": "nie znam tego słowa",
-          "en": "I don't know that word",
-          "pos": "phrase",
-          "rank": 526,
-          "register": null,
-          "alts": [],
-          "prodHint": null,
-          "note": null,
-          "cards": [
-            "rec",
-            "prod"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "Przepraszam, nie znam tego słowa. Co to znaczy?",
-              "en": "Sorry, I don't know that word. What does it mean?"
-            }
-          ]
-        },
-        {
-          "id": "v-1927",
-          "pl": "jeszcze słabo mówię po polsku",
-          "en": "my Polish isn't very good yet",
-          "pos": "phrase",
-          "rank": 527,
-          "register": null,
-          "alts": [],
-          "prodHint": null,
-          "note": null,
-          "cards": [
-            "rec",
-            "prod",
-            "listen"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "Jeszcze słabo mówię po polsku, ale się uczę.",
-              "en": "My Polish isn't very good yet, but I'm learning."
-            }
-          ]
-        },
-        {
-          "id": "v-1928",
-          "pl": "może pójdziemy na piwo?",
-          "en": "shall we go for a beer?",
-          "pos": "phrase",
-          "rank": 528,
-          "register": null,
-          "alts": [],
-          "prodHint": null,
-          "note": null,
-          "cards": [
-            "rec",
-            "prod"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "Może pójdziemy jutro razem na piwo?",
-              "en": "Shall we go for a beer together tomorrow?"
-            }
-          ]
-        },
-        {
-          "id": "v-1929",
-          "pl": "jak się poznaliście?",
-          "en": "how did you two meet?",
-          "pos": "phrase",
-          "rank": 529,
-          "register": null,
-          "alts": [],
-          "prodHint": null,
-          "note": null,
-          "cards": [
-            "rec",
-            "prod"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "A jak się poznaliście?",
-              "en": "So how did you two meet?"
-            }
-          ]
-        },
-        {
-          "id": "v-1930",
-          "pl": "dziękuję za gościnę",
-          "en": "thank you for having me",
-          "pos": "phrase",
-          "rank": 530,
-          "register": null,
-          "alts": [],
-          "prodHint": null,
-          "note": "Gościna: hospitality. Said when you leave someone's home.",
-          "cards": [
-            "rec",
-            "prod",
-            "listen"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "Dziękuję za gościnę, było mi bardzo miło.",
-              "en": "Thank you for having me, it was lovely."
-            }
-          ]
-        },
-        {
-          "id": "v-1931",
-          "pl": "było mi bardzo miło",
-          "en": "it was lovely (for me)",
-          "pos": "phrase",
-          "rank": 531,
-          "register": null,
-          "alts": [],
-          "prodHint": null,
-          "note": null,
-          "cards": [
-            "rec",
-            "prod"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "Dziękuję za wszystko, było mi bardzo miło.",
-              "en": "Thank you for everything, it was lovely."
-            }
-          ]
-        },
-        {
-          "id": "v-1932",
-          "pl": "do zobaczenia wkrótce",
-          "en": "see you soon",
-          "pos": "phrase",
-          "rank": 532,
-          "register": null,
-          "alts": [],
-          "prodHint": null,
-          "note": null,
-          "cards": [
-            "rec",
-            "prod"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "Do widzenia i do zobaczenia wkrótce!",
-              "en": "Goodbye, and see you soon!"
-            }
-          ]
-        },
-        {
-          "id": "v-1933",
-          "pl": "mam nadzieję, że niedługo się zobaczymy",
-          "en": "I hope we'll see each other soon",
-          "pos": "phrase",
-          "rank": 533,
-          "register": null,
-          "alts": [],
-          "prodHint": null,
-          "note": null,
-          "cards": [
-            "rec",
-            "prod",
-            "listen"
-          ],
-          "examples": [
-            {
-              "speaker": "learner",
-              "pl": "Mam nadzieję, że niedługo się znowu zobaczymy.",
-              "en": "I hope we'll see each other again soon."
-            }
-          ]
-        }
-      ],
-      "lesson": {
-        "summary": "Phrases for this trip: arriving, staying with her dad and her mum, meals with her grandma, and time with her cousin and his girlfriend.",
-        "body": [
-          "With her dad, her mum and her grandma, use the polite {{pan}} (to a man) and {{pani}} (to a woman), with the he/she form of the verb: {{Co u pana słychać?}} If one of them has told you to use first names, switch to the {{ty}} forms instead: {{Miło cię znowu widzieć}}, {{Co u ciebie słychać?}}",
-          "With her cousin and his girlfriend, use {{ty}}, or {{wy}} for both of them: {{Co u was słychać?}} Some lines here are ones they will say to you, such as {{Czuj się jak u siebie}}; you only need to understand those."
-        ],
-        "table": {
-          "caption": "Nice to see you again",
-          "head": [
-            "To",
-            "Say"
-          ],
-          "rows": [
-            [
-              "her dad",
-              "{{Miło pana znowu widzieć.}}"
-            ],
-            [
-              "her mum or grandma",
-              "{{Miło panią znowu widzieć.}}"
-            ],
-            [
-              "her cousin",
-              "{{Miło cię znowu widzieć.}}"
-            ],
-            [
-              "her cousin and his girlfriend",
-              "{{Miło was znowu widzieć.}}"
-            ]
-          ]
-        }
-      }
-    },
-    {
       "id": "v-greetings",
       "title": "Greetings, goodbyes, thanks, apologies",
       "items": [
@@ -13626,6 +12803,829 @@
           ]
         }
       ]
+    },
+    {
+      "id": "v-visit",
+      "title": "Visiting her family",
+      "later": true,
+      "items": [
+        {
+          "id": "v-1901",
+          "pl": "miło pana znowu widzieć",
+          "en": "nice to see you again (to her dad)",
+          "pos": "phrase",
+          "rank": 501,
+          "register": "formal",
+          "alts": [],
+          "prodHint": "to her dad, formal",
+          "note": "Pana: the polite \"you\" for a man, as the object. To her mum or grandma: panią.",
+          "cards": [
+            "rec",
+            "prod",
+            "listen"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "Dzień dobry! Miło pana znowu widzieć.",
+              "en": "Hello! Nice to see you again. (to her dad)"
+            }
+          ]
+        },
+        {
+          "id": "v-1902",
+          "pl": "miło panią znowu widzieć",
+          "en": "nice to see you again (to her mum or grandma)",
+          "pos": "phrase",
+          "rank": 502,
+          "register": "formal",
+          "alts": [],
+          "prodHint": "to her mum or grandma, formal",
+          "note": "Panią: the polite \"you\" for a woman, as the object. To her dad: pana.",
+          "cards": [
+            "rec",
+            "prod",
+            "listen"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "Dzień dobry! Miło panią znowu widzieć.",
+              "en": "Hello! Nice to see you again. (to her mum)"
+            }
+          ]
+        },
+        {
+          "id": "v-1903",
+          "pl": "miło cię znowu widzieć",
+          "en": "nice to see you again (to her cousin)",
+          "pos": "phrase",
+          "rank": 503,
+          "register": null,
+          "alts": [],
+          "prodHint": "to her cousin, informal",
+          "note": "Cię: informal \"you\". To him and his girlfriend together: miło was znowu widzieć.",
+          "cards": [
+            "rec",
+            "prod",
+            "listen"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "Cześć! Miło cię znowu widzieć.",
+              "en": "Hi! Nice to see you again. (to her cousin)"
+            }
+          ]
+        },
+        {
+          "id": "v-1904",
+          "pl": "dawno się nie widzieliśmy",
+          "en": "long time no see",
+          "pos": "phrase",
+          "rank": 504,
+          "register": null,
+          "alts": [],
+          "prodHint": null,
+          "note": "Literally \"we haven't seen each other for a long time\".",
+          "cards": [
+            "rec",
+            "prod",
+            "listen"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "Dawno się nie widzieliśmy! Co słychać?",
+              "en": "Long time no see! How's it going?"
+            }
+          ]
+        },
+        {
+          "id": "v-1905",
+          "pl": "tęskniłem za wami",
+          "en": "I missed you all",
+          "pos": "phrase",
+          "rank": 505,
+          "register": null,
+          "alts": [
+            "tęskniłam za wami"
+          ],
+          "prodHint": null,
+          "note": "A woman says tęskniłam. To your partner alone: tęskniłem za tobą.",
+          "cards": [
+            "rec",
+            "prod",
+            "listen"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "v": {
+                "mf": {
+                  "pl": "Tęskniłem za wami!",
+                  "en": "I missed you all!"
+                },
+                "mm": {
+                  "pl": "Tęskniłem za wami!",
+                  "en": "I missed you all!"
+                },
+                "ff": {
+                  "pl": "Tęskniłam za wami!",
+                  "en": "I missed you all!"
+                },
+                "fm": {
+                  "pl": "Tęskniłam za wami!",
+                  "en": "I missed you all!"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "v-1906",
+          "pl": "cieszę się, że tu jestem",
+          "en": "I'm glad to be here",
+          "pos": "phrase",
+          "rank": 506,
+          "register": null,
+          "alts": [],
+          "prodHint": null,
+          "note": null,
+          "cards": [
+            "rec",
+            "prod",
+            "listen"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "Bardzo się cieszę, że tu jestem.",
+              "en": "I'm really glad to be here."
+            }
+          ]
+        },
+        {
+          "id": "v-1907",
+          "pl": "dziękuję za zaproszenie",
+          "en": "thank you for inviting me",
+          "pos": "phrase",
+          "rank": 507,
+          "register": null,
+          "alts": [],
+          "prodHint": null,
+          "note": "To both her parents at once: dziękuję państwu za zaproszenie.",
+          "cards": [
+            "rec",
+            "prod"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "Dziękuję bardzo za zaproszenie.",
+              "en": "Thank you very much for inviting me."
+            }
+          ]
+        },
+        {
+          "id": "v-1908",
+          "pl": "mam dla pani mały prezent",
+          "en": "I have a little present for you (to her mum)",
+          "pos": "phrase",
+          "rank": 508,
+          "register": "formal",
+          "alts": [
+            "mam dla pana mały prezent"
+          ],
+          "prodHint": "to her mum, formal",
+          "note": "To her dad: dla pana. Dla takes the genitive.",
+          "cards": [
+            "rec",
+            "prod",
+            "listen"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "Mam dla pani mały prezent.",
+              "en": "I have a little present for you. (to her mum)"
+            }
+          ]
+        },
+        {
+          "id": "v-1909",
+          "pl": "to tylko drobiazg",
+          "en": "it's just a little something",
+          "pos": "phrase",
+          "rank": 509,
+          "register": null,
+          "alts": [],
+          "prodHint": null,
+          "note": null,
+          "cards": [
+            "rec",
+            "prod"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "Proszę, to tylko drobiazg.",
+              "en": "Here you are, it's just a little something."
+            }
+          ]
+        },
+        {
+          "id": "v-1910",
+          "pl": "nie trzeba było!",
+          "en": "you shouldn't have!",
+          "pos": "phrase",
+          "rank": 510,
+          "register": null,
+          "alts": [],
+          "prodHint": null,
+          "note": "What people say when you hand over a present.",
+          "cards": [
+            "rec",
+            "listen"
+          ],
+          "examples": [
+            {
+              "speaker": "family",
+              "pl": "Dziękuję, ale nie trzeba było!",
+              "en": "Thank you, but you shouldn't have!"
+            }
+          ]
+        },
+        {
+          "id": "v-1911",
+          "pl": "jak minęła podróż?",
+          "en": "how was the journey?",
+          "pos": "phrase",
+          "rank": 511,
+          "register": null,
+          "alts": [],
+          "prodHint": null,
+          "note": null,
+          "cards": [
+            "rec",
+            "listen"
+          ],
+          "examples": [
+            {
+              "speaker": "family",
+              "pl": "Jak minęła podróż? Wszystko w porządku?",
+              "en": "How was the journey? Everything OK?"
+            }
+          ]
+        },
+        {
+          "id": "v-1912",
+          "pl": "podróż minęła dobrze",
+          "en": "the journey was fine",
+          "pos": "phrase",
+          "rank": 512,
+          "register": null,
+          "alts": [],
+          "prodHint": null,
+          "note": null,
+          "cards": [
+            "rec",
+            "prod"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "Dziękuję, podróż minęła dobrze.",
+              "en": "Thanks, the journey was fine."
+            }
+          ]
+        },
+        {
+          "id": "v-1913",
+          "pl": "co u pana słychać?",
+          "en": "how are things with you? (to her dad)",
+          "pos": "phrase",
+          "rank": 513,
+          "register": "formal",
+          "alts": [
+            "co u pani słychać?"
+          ],
+          "prodHint": "to her dad, formal",
+          "note": "To her mum or grandma: co u pani słychać?",
+          "cards": [
+            "rec",
+            "prod",
+            "listen"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "A co u pana słychać?",
+              "en": "And how are things with you? (to her dad)"
+            }
+          ]
+        },
+        {
+          "id": "v-1914",
+          "pl": "co u was słychać?",
+          "en": "how are things with you two?",
+          "pos": "phrase",
+          "rank": 514,
+          "register": null,
+          "alts": [],
+          "prodHint": "to two or more people, informal",
+          "note": "U was: \"at yours\" (you plural). To one friend: co u ciebie słychać?",
+          "cards": [
+            "rec",
+            "prod",
+            "listen"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "Cześć! Co u was słychać?",
+              "en": "Hi! How are things with you two?"
+            }
+          ]
+        },
+        {
+          "id": "v-1915",
+          "pl": "czuj się jak u siebie",
+          "en": "make yourself at home",
+          "pos": "phrase",
+          "rank": 515,
+          "register": null,
+          "alts": [],
+          "prodHint": null,
+          "note": "Literally \"feel as if at your own place\". Answer: dziękuję!",
+          "cards": [
+            "rec",
+            "listen"
+          ],
+          "examples": [
+            {
+              "speaker": "family",
+              "pl": "Wejdź, czuj się jak u siebie.",
+              "en": "Come in, make yourself at home."
+            }
+          ]
+        },
+        {
+          "id": "v-1916",
+          "pl": "gdzie mogę położyć rzeczy?",
+          "en": "where can I put my things?",
+          "pos": "phrase",
+          "rank": 516,
+          "register": null,
+          "alts": [],
+          "prodHint": null,
+          "note": null,
+          "cards": [
+            "rec",
+            "prod",
+            "listen"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "Przepraszam, gdzie mogę położyć rzeczy?",
+              "en": "Excuse me, where can I put my things?"
+            }
+          ]
+        },
+        {
+          "id": "v-1917",
+          "pl": "czy mogę wziąć prysznic?",
+          "en": "can I have a shower?",
+          "pos": "phrase",
+          "rank": 517,
+          "register": null,
+          "alts": [],
+          "prodHint": null,
+          "note": null,
+          "cards": [
+            "rec",
+            "prod"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "Czy mogę wziąć prysznic przed kolacją?",
+              "en": "Can I have a shower before dinner?"
+            }
+          ]
+        },
+        {
+          "id": "v-1918",
+          "pl": "jak się spało?",
+          "en": "how did you sleep?",
+          "pos": "phrase",
+          "rank": 518,
+          "register": null,
+          "alts": [],
+          "prodHint": null,
+          "note": null,
+          "cards": [
+            "rec",
+            "listen"
+          ],
+          "examples": [
+            {
+              "speaker": "family",
+              "pl": "Dzień dobry! Jak się spało?",
+              "en": "Good morning! How did you sleep?"
+            }
+          ]
+        },
+        {
+          "id": "v-1919",
+          "pl": "spałem bardzo dobrze",
+          "en": "I slept very well",
+          "pos": "phrase",
+          "rank": 519,
+          "register": null,
+          "alts": [
+            "spałam bardzo dobrze"
+          ],
+          "prodHint": null,
+          "note": "A woman says spałam.",
+          "cards": [
+            "rec",
+            "prod",
+            "listen"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "v": {
+                "mf": {
+                  "pl": "Dziękuję, spałem bardzo dobrze.",
+                  "en": "Thanks, I slept very well."
+                },
+                "mm": {
+                  "pl": "Dziękuję, spałem bardzo dobrze.",
+                  "en": "Thanks, I slept very well."
+                },
+                "ff": {
+                  "pl": "Dziękuję, spałam bardzo dobrze.",
+                  "en": "Thanks, I slept very well."
+                },
+                "fm": {
+                  "pl": "Dziękuję, spałam bardzo dobrze.",
+                  "en": "Thanks, I slept very well."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "v-1920",
+          "pl": "czy mogę zrobić sobie herbatę?",
+          "en": "can I make myself a cup of tea?",
+          "pos": "phrase",
+          "rank": 520,
+          "register": null,
+          "alts": [],
+          "prodHint": null,
+          "note": null,
+          "cards": [
+            "rec",
+            "prod"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "Przepraszam, czy mogę zrobić sobie herbatę?",
+              "en": "Sorry, can I make myself a cup of tea?"
+            }
+          ]
+        },
+        {
+          "id": "v-1921",
+          "pl": "pozmywam",
+          "en": "I'll do the washing up",
+          "pos": "phrase",
+          "rank": 521,
+          "register": null,
+          "alts": [],
+          "prodHint": null,
+          "note": "From pozmywać, the \"get it done\" partner of zmywać. Also useful: pomogę (I'll help).",
+          "cards": [
+            "rec",
+            "prod"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "Proszę usiąść, ja pozmywam.",
+              "en": "Please sit down, I'll do the washing up."
+            }
+          ]
+        },
+        {
+          "id": "v-1922",
+          "pl": "zjesz jeszcze trochę?",
+          "en": "will you have a bit more?",
+          "pos": "phrase",
+          "rank": 522,
+          "register": null,
+          "alts": [],
+          "prodHint": null,
+          "note": "Answer: poproszę! or dziękuję, już nie mogę.",
+          "cards": [
+            "rec",
+            "listen"
+          ],
+          "examples": [
+            {
+              "speaker": "family",
+              "pl": "Zjesz jeszcze trochę pierogów?",
+              "en": "Will you have some more pierogi?"
+            }
+          ]
+        },
+        {
+          "id": "v-1923",
+          "pl": "poproszę dokładkę",
+          "en": "could I have seconds, please?",
+          "pos": "phrase",
+          "rank": 523,
+          "register": null,
+          "alts": [],
+          "prodHint": null,
+          "note": null,
+          "cards": [
+            "rec",
+            "prod",
+            "listen"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "To było pyszne! Poproszę dokładkę.",
+              "en": "That was delicious! Could I have seconds, please?"
+            }
+          ]
+        },
+        {
+          "id": "v-1924",
+          "pl": "ma pani piękne mieszkanie",
+          "en": "you have a lovely flat (to her mum)",
+          "pos": "phrase",
+          "rank": 524,
+          "register": "formal",
+          "alts": [
+            "ma pan piękne mieszkanie"
+          ],
+          "prodHint": "to her mum, formal",
+          "note": "To her dad: ma pan. For a house: ma pani piękny dom.",
+          "cards": [
+            "rec",
+            "prod"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "Jak tu ładnie! Ma pani piękne mieszkanie.",
+              "en": "It's so nice here! You have a lovely flat."
+            }
+          ]
+        },
+        {
+          "id": "v-1925",
+          "pl": "jak to się mówi po polsku?",
+          "en": "how do you say that in Polish?",
+          "pos": "phrase",
+          "rank": 525,
+          "register": null,
+          "alts": [],
+          "prodHint": null,
+          "note": null,
+          "cards": [
+            "rec",
+            "prod",
+            "listen"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "Przepraszam, jak to się mówi po polsku?",
+              "en": "Sorry, how do you say that in Polish?"
+            }
+          ]
+        },
+        {
+          "id": "v-1926",
+          "pl": "nie znam tego słowa",
+          "en": "I don't know that word",
+          "pos": "phrase",
+          "rank": 526,
+          "register": null,
+          "alts": [],
+          "prodHint": null,
+          "note": null,
+          "cards": [
+            "rec",
+            "prod"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "Przepraszam, nie znam tego słowa. Co to znaczy?",
+              "en": "Sorry, I don't know that word. What does it mean?"
+            }
+          ]
+        },
+        {
+          "id": "v-1927",
+          "pl": "jeszcze słabo mówię po polsku",
+          "en": "my Polish isn't very good yet",
+          "pos": "phrase",
+          "rank": 527,
+          "register": null,
+          "alts": [],
+          "prodHint": null,
+          "note": null,
+          "cards": [
+            "rec",
+            "prod",
+            "listen"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "Jeszcze słabo mówię po polsku, ale się uczę.",
+              "en": "My Polish isn't very good yet, but I'm learning."
+            }
+          ]
+        },
+        {
+          "id": "v-1928",
+          "pl": "może pójdziemy na piwo?",
+          "en": "shall we go for a beer?",
+          "pos": "phrase",
+          "rank": 528,
+          "register": null,
+          "alts": [],
+          "prodHint": null,
+          "note": null,
+          "cards": [
+            "rec",
+            "prod"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "Może pójdziemy jutro razem na piwo?",
+              "en": "Shall we go for a beer together tomorrow?"
+            }
+          ]
+        },
+        {
+          "id": "v-1929",
+          "pl": "jak się poznaliście?",
+          "en": "how did you two meet?",
+          "pos": "phrase",
+          "rank": 529,
+          "register": null,
+          "alts": [],
+          "prodHint": null,
+          "note": null,
+          "cards": [
+            "rec",
+            "prod"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "A jak się poznaliście?",
+              "en": "So how did you two meet?"
+            }
+          ]
+        },
+        {
+          "id": "v-1930",
+          "pl": "dziękuję za gościnę",
+          "en": "thank you for having me",
+          "pos": "phrase",
+          "rank": 530,
+          "register": null,
+          "alts": [],
+          "prodHint": null,
+          "note": "Gościna: hospitality. Said when you leave someone's home.",
+          "cards": [
+            "rec",
+            "prod",
+            "listen"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "Dziękuję za gościnę, było mi bardzo miło.",
+              "en": "Thank you for having me, it was lovely."
+            }
+          ]
+        },
+        {
+          "id": "v-1931",
+          "pl": "było mi bardzo miło",
+          "en": "it was lovely (for me)",
+          "pos": "phrase",
+          "rank": 531,
+          "register": null,
+          "alts": [],
+          "prodHint": null,
+          "note": null,
+          "cards": [
+            "rec",
+            "prod"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "Dziękuję za wszystko, było mi bardzo miło.",
+              "en": "Thank you for everything, it was lovely."
+            }
+          ]
+        },
+        {
+          "id": "v-1932",
+          "pl": "do zobaczenia wkrótce",
+          "en": "see you soon",
+          "pos": "phrase",
+          "rank": 532,
+          "register": null,
+          "alts": [],
+          "prodHint": null,
+          "note": null,
+          "cards": [
+            "rec",
+            "prod"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "Do widzenia i do zobaczenia wkrótce!",
+              "en": "Goodbye, and see you soon!"
+            }
+          ]
+        },
+        {
+          "id": "v-1933",
+          "pl": "mam nadzieję, że niedługo się zobaczymy",
+          "en": "I hope we'll see each other soon",
+          "pos": "phrase",
+          "rank": 533,
+          "register": null,
+          "alts": [],
+          "prodHint": null,
+          "note": null,
+          "cards": [
+            "rec",
+            "prod",
+            "listen"
+          ],
+          "examples": [
+            {
+              "speaker": "learner",
+              "pl": "Mam nadzieję, że niedługo się znowu zobaczymy.",
+              "en": "I hope we'll see each other again soon."
+            }
+          ]
+        }
+      ],
+      "lesson": {
+        "summary": "Phrases for visiting her family: arriving, staying with her dad and her mum, meals with her grandma, and time with her cousin and his girlfriend.",
+        "body": [
+          "With her dad, her mum and her grandma, use the polite {{pan}} (to a man) and {{pani}} (to a woman), with the he/she form of the verb: {{Co u pana słychać?}} If one of them has told you to use first names, switch to the {{ty}} forms instead: {{Miło cię znowu widzieć}}, {{Co u ciebie słychać?}}",
+          "With her cousin and his girlfriend, use {{ty}}, or {{wy}} for both of them: {{Co u was słychać?}} Some lines here are ones they will say to you, such as {{Czuj się jak u siebie}}; you only need to understand those."
+        ],
+        "table": {
+          "caption": "Nice to see you again",
+          "head": [
+            "To",
+            "Say"
+          ],
+          "rows": [
+            [
+              "her dad",
+              "{{Miło pana znowu widzieć.}}"
+            ],
+            [
+              "her mum or grandma",
+              "{{Miło panią znowu widzieć.}}"
+            ],
+            [
+              "her cousin",
+              "{{Miło cię znowu widzieć.}}"
+            ],
+            [
+              "her cousin and his girlfriend",
+              "{{Miło was znowu widzieć.}}"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "v-mine",

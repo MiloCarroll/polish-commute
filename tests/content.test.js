@@ -188,3 +188,27 @@ test('a topic marked first comes right after own phrases, in its own order; fami
   assert.ok(!kinds('v-1').includes('say'));
   assert.ok(kinds('v-2').includes('say'));
 });
+
+test('a topic marked later: its reviews follow other due cards and its started words get no head start', async () => {
+  const { pickNext, State } = await import('../js/scheduler.js');
+  const now = new Date(2026, 11, 26, 10);
+  const t = now.getTime(), H = 3600000;
+  const mk = (id, extra = {}) => ({ id, item: id, module: 'vocabulary', kind: 'rec', ...extra });
+  const rev = (due, state = State.Review) => ({ due, state, first_review: 0 });
+  const old = mk('late', { later: true }), a = mk('a'), b = mk('b');
+  const records = new Map([['late', rev(t - 50 * H)], ['a', rev(t - H)], ['b', rev(t + H)]]);
+  assert.equal(pickNext([old, a, b], records, 5, now).def.id, 'a');
+  assert.equal(pickNext([old, b], records, 5, now).def.id, 'b', 'also after reviews due later today');
+  assert.equal(pickNext([old], records, 5, now).def.id, 'late', 'still shown once the rest are done');
+  // Got wrong today: it comes back on time like any other card. Left half-learned on an earlier day: it waits.
+  const missed = (at) => new Map([...records, ['late', { ...rev(t - 2 * H, State.Relearning), last_review: at }]]);
+  assert.equal(pickNext([old, a], missed(t - 3 * H), 5, now).def.id, 'late');
+  assert.equal(pickNext([old, a], missed(t - 72 * H), 5, now).def.id, 'a');
+  // New cards: no follow-up preference for a later topic.
+  const done = new Map([['late', rev(t + 99 * H)]]);
+  const next = mk('late-prod', { later: true, requires: 'late' });
+  assert.equal(pickNext([old, mk('new'), next], done, 5, now).def.id, 'new');
+
+  const mod = buildModule({ module: 'vocabulary', title: 'V', topics: [{ id: 'v-x', title: 'X', later: true, items: [{ id: 'x1', pl: 'x', en: 'x', rank: 1 }] }] });
+  assert.ok(mod.defs.every((d) => d.later));
+});

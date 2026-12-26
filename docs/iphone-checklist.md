@@ -283,3 +283,10 @@ Tap the **Update available** banner first.
 
 - [ ] Stats shows two new tiles: **hours studied** in total and **hours in the last 7 days**.
 - [ ] A card left on screen far longer than usual (phone put down) counts as the usual time for that kind of card, so the hours, the forecast's time per day and "your recent minutes a day" aren't inflated.
+
+## Change: Visiting her family is no longer urgent
+
+Tap the **Update available** banner first.
+
+- [ ] *Visiting her family* is near the bottom of the Vocabulary topic list, and its new phrases no longer come before other new words.
+- [ ] In Today's session, its reviews come after the other due cards.

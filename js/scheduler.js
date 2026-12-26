@@ -178,8 +178,10 @@ export const SIBLING_GAP = 4;
 export function pickNext(defs, records, newLeft, now = new Date(), skip = new Set(), avoid = new Set()) {
   const t = now.getTime();
   const endOfDay = nextDayStart(now).getTime();
-  let dueNow = null;        // learning/relearning/review card with due <= now (earliest first)
-  let dueLaterToday = null; // review-state card due later today
+  // Due cards, best first: due now, then reviews due later today, earliest first. Cards
+  // from a topic marked `later` come after both, unless they are being learned today.
+  let due = null;
+  let dueKey = null;
   let ahead = null;         // learning card due soon
   let firstNew = null;
   let firstFollowUp = null; // the next card of something started on an earlier day
@@ -191,27 +193,27 @@ export function pickNext(defs, records, newLeft, now = new Date(), skip = new Se
     const rec = records.get(def.id);
     if (!rec) {
       if (!firstNew && isUnlocked(def, records, now)) firstNew = def;
-      if (!firstFollowUp && def.requires && isUnlocked(def, records, now)
+      if (!firstFollowUp && !def.later && def.requires && isUnlocked(def, records, now)
         && [].concat(def.requires).every(startedBefore)) firstFollowUp = def;
       continue;
     }
-    if (rec.due <= t) {
-      if (!dueNow || rec.due < records.get(dueNow.id).due) dueNow = def;
-    } else if (rec.state === State.Review && rec.due < endOfDay) {
-      if (!dueLaterToday || rec.due < records.get(dueLaterToday.id).due) dueLaterToday = def;
+    if (rec.due <= t || (rec.state === State.Review && rec.due < endOfDay)) {
+      const inHand = rec.state !== State.Review && rec.last_review >= today; // being learned today
+      const key = [def.later && !inHand ? 1 : 0, rec.due <= t ? 0 : 1, rec.due];
+      const i = dueKey ? key.findIndex((x, n) => x !== dueKey[n]) : 0;
+      if (i >= 0 && (!dueKey || key[i] < dueKey[i])) { due = def; dueKey = key; }
     } else if (rec.state !== State.Review && rec.due < endOfDay) {
       if (!ahead || rec.due < records.get(ahead.id).due) ahead = def;
     }
   }
 
-  if (dueNow) return { def: dueNow, isNew: false };
-  if (dueLaterToday) return { def: dueLaterToday, isNew: false };
+  if (due) return { def: due, isNew: false };
   // Finish words started on earlier days before starting new ones.
   if (firstNew && newLeft > 0) return { def: firstFollowUp ?? firstNew, isNew: true };
   if (ahead) {
-    const due = records.get(ahead.id).due;
-    if (due - t <= LEARN_AHEAD_MS) return { def: ahead, isNew: false };
-    return { def: null, waitUntil: due };
+    const at = records.get(ahead.id).due;
+    if (at - t <= LEARN_AHEAD_MS) return { def: ahead, isNew: false };
+    return { def: null, waitUntil: at };
   }
   return { def: null };
 }
